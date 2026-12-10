@@ -93,12 +93,12 @@ Ver `component-inventory.md` para el listado completo.
 5. `BookingForm` recoge nombre, email, teléfono, notas, consent RGPD. Honeypot oculto `botcheck`.
 6. `BookingSummary` muestra el resumen. Botón "Solicitar".
 7. `submit.ts` valida con Zod → POST a Web3Forms con el cuerpo formateado.
-8. Éxito → `BookingSuccess` ("Hemos recibido tu solicitud. Miguel te contactará por WhatsApp en breve.").
+8. Éxito → `BookingSuccess` ("Hemos recibido tu solicitud. Miguel se pondrá en contacto contigo en breve.").
 9. Miguel recibe el email → decide:
-   - Aceptar: crea evento en su Google Calendar manualmente y avisa al cliente por WhatsApp.
-   - Rechazar/proponer otra hora: contacta al cliente por WhatsApp.
+   - Aceptar: crea evento en su Google Calendar manualmente y avisa al cliente (teléfono o email que dejó en la solicitud).
+   - Rechazar/proponer otra hora: contacta al cliente.
 
-> **No hay confirmación automática al cliente.** El primer contacto post-solicitud es WhatsApp manual de Miguel.
+> **No hay confirmación automática al cliente.** El primer contacto post-solicitud lo hace Miguel a mano.
 
 ---
 
@@ -159,10 +159,10 @@ Inyectadas en build via `import.meta.env.PUBLIC_*`. Las restricciones de segurid
 |---|---|
 | API key Google scrapeable | Restringida por HTTP referrer al dominio + a Calendar API. Alertas de quota en Google Cloud al 50 % y 80 % del free tier (1 M req/día). |
 | Web3Forms 250/mes insuficiente | Volumen actual lo cubre; si se llega al límite, plan paid o swap a Formspree. |
-| Race condition (dos solicitudes mismo slot) | Aceptable: la segunda verá el slot libre porque Miguel aún no creó el evento. Miguel resuelve por WhatsApp. |
+| Race condition (dos solicitudes mismo slot) | Aceptable: la segunda verá el slot libre porque Miguel aún no creó el evento. Miguel lo resuelve contactando al cliente. |
 | URL del calendario filtrada | Solo expone busy times opacos, no detalles. Riesgo bajo. |
 | Dominio propio (`https://vorama.es`, `base: '/'`) | Tener en cuenta en URLs internas y en el referrer de la API key. |
-| GCal o Web3Forms caídos | El widget muestra `BookingError` con CTA a WhatsApp como fallback. |
+| GCal o Web3Forms caídos | El widget muestra `BookingError` con CTA a email como fallback. |
 
 ---
 

@@ -15,7 +15,7 @@ import {
 import { getMonthAvailability, type MonthAvailability } from './availability.ts';
 import { fetchBusy } from './gcal.ts';
 import { submitBooking } from './submit.ts';
-import { WHATSAPP_NUMBER } from './config.ts';
+import { SITE_CONFIG } from '../../config/site.ts';
 
 // ── Estado ────────────────────────────────────────────────────────────────────
 
@@ -157,7 +157,7 @@ export function mountWidget(container: HTMLElement, options: MountOptions): void
         </div>` + html;
       }
       if (!state.isLoadingCal && state.availability && state.availability.days.size === 0) {
-        html += renderEmptyMonth(state.year, state.month0, WHATSAPP_NUMBER);
+        html += renderEmptyMonth(state.year, state.month0, SITE_CONFIG.email);
       }
       if (state.selectedDate && state.slotsForDate.length) {
         html += `<div class="bw-slots-section">${renderSlots(state.slotsForDate, state.selectedSlot)}</div>`;
@@ -172,7 +172,7 @@ export function mountWidget(container: HTMLElement, options: MountOptions): void
     } else if (state.step === 'success') {
       html = renderSuccess();
     } else if (state.step === 'error') {
-      html = renderError(state.errorCode ?? 'SUBMIT_FAILED', WHATSAPP_NUMBER);
+      html = renderError(state.errorCode ?? 'SUBMIT_FAILED', SITE_CONFIG.email);
     }
 
     contentEl.innerHTML = html;

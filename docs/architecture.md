@@ -56,7 +56,7 @@ vorama-astro/
 │   │       └── brygada1918-latin.woff2
 │   │
 │   ├── components/
-│   │   ├── layout/                  # Header, Footer, WhatsAppFloating, SEO
+│   │   ├── layout/                  # Header, Footer, BackToTop, SEO
 │   │   ├── sections/                # HeroBanner, Section, PriceCard, etc.
 │   │   └── interactive/             # Dialog, CalendlyDialog, ContactForm, LegalDialog
 │   │
@@ -68,7 +68,7 @@ vorama-astro/
 │   │   └── legal/                   # privacidad.md, cookies.md, aviso-legal.md
 │   │
 │   ├── config/
-│   │   └── site.ts                  # SITE_CONFIG: nombre, url, address, telephone, redes, ratings
+│   │   └── site.ts                  # SITE_CONFIG: nombre, url, email, address, redes, ratings
 │   │
 │   ├── layouts/
 │   │   └── BaseLayout.astro         # Único layout. Recibe SEO props + slot
@@ -132,7 +132,7 @@ Estructura:
       <slot />
     </main>
     <Footer />
-    <WhatsAppFloating />
+    <BackToTop />
     <!-- LegalDialog x3 montados aquí, ocultos hasta abrirse -->
   </body>
 </html>
@@ -157,7 +157,7 @@ Estructura:
 
 **JSON-LD:** un helper `buildLocalBusinessJsonLd()` en `utils/seo.ts` lee de `SITE_CONFIG` y genera el schema base. Cada página lo emite por defecto + los schemas extra que pase en `jsonLd`.
 
-`SITE_CONFIG` = single source of truth (nombre, url, telephone, address, aggregateRating, redes). Si cambia algo, se cambia en un solo sitio.
+`SITE_CONFIG` = single source of truth (nombre, url, email, address, horario, redes). Sin teléfono público desde 2026-12. Si cambia algo, se cambia en un solo sitio.
 
 ## 6. Content Collections
 

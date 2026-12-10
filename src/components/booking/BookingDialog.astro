@@ -341,12 +341,6 @@ import Dialog from '~/components/interactive/Dialog.astro';
   border: 1px solid var(--vrm-color-border);
   &:hover { background: var(--vrm-color-bg-subtle); color: var(--vrm-color-text); }
 }
-.bw-btn--wa {
-  background: #25d366;
-  color: #fff;
-  border: none;
-  &:hover { background: #1ebe5d; }
-}
 
 /* ── Fin: Success / Error ────────────────────────────────────────────────── */
 .bw-end {
@@ -439,14 +433,14 @@ dlg.addEventListener('vrm:dialog-open', async () => {
     // Si falla la inicialización (p.ej. variables de entorno no configuradas),
     // mostrar un mensaje de fallback en lugar de popup vacío.
     console.error('[BookingDialog] Error al montar el widget:', err);
-    const wa = `https://wa.me/${SITE_CONFIG.whatsappDigits}?text=` + encodeURIComponent('Hola, quiero reservar una sesión de masaje');
+    const mail = `mailto:${SITE_CONFIG.email}?subject=` + encodeURIComponent('Reserva de masaje');
     mount.innerHTML = `
       <div class="bw-end bw-end--error" style="padding-block:var(--vrm-space-xl)">
         <p style="color:var(--vrm-color-text-muted);font-size:var(--vrm-font-size-sm);text-align:center;margin-bottom:var(--vrm-space-md)">
-          No se ha podido cargar el sistema de reservas.<br>Puedes contactarnos directamente por WhatsApp.
+          No se ha podido cargar el sistema de reservas.<br>Puedes escribirnos a ${SITE_CONFIG.email}.
         </p>
-        <a href="${wa}" target="_blank" rel="noopener" class="bw-btn bw-btn--wa">
-          WhatsApp
+        <a href="${mail}" class="bw-btn bw-btn--primary">
+          Escribir un email
         </a>
       </div>`;
   }

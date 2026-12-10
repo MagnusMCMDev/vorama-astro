@@ -54,7 +54,7 @@
     "group": "pareja",
     "order": 3,
     "question": "¿Dónde se realiza el masaje en pareja?",
-    "answer": "Próximamente disponible. Mientras tanto, escríbenos por WhatsApp y resolvemos tu duda al momento."
+    "answer": "Próximamente disponible. Mientras tanto, escríbenos por email o desde la página de contacto y resolvemos tu duda."
   },
   {
     "id": "pareja-4",
@@ -68,7 +68,7 @@
     "group": "pareja",
     "order": 5,
     "question": "¿Cómo se sincronizan los terapeutas durante el masaje en pareja?",
-    "answer": "Próximamente disponible. Mientras tanto, escríbenos por WhatsApp y resolvemos tu duda al momento."
+    "answer": "Próximamente disponible. Mientras tanto, escríbenos por email o desde la página de contacto y resolvemos tu duda."
   },
 
   {
@@ -76,35 +76,35 @@
     "group": "cuatro-manos",
     "order": 1,
     "question": "¿Cuáles son los beneficios del masaje a cuatro manos?",
-    "answer": "Próximamente disponible. Mientras tanto, escríbenos por WhatsApp y resolvemos tu duda al momento."
+    "answer": "Próximamente disponible. Mientras tanto, escríbenos por email o desde la página de contacto y resolvemos tu duda."
   },
   {
     "id": "cuatromanos-2",
     "group": "cuatro-manos",
     "order": 2,
     "question": "¿Qué diferencia al masaje a cuatro manos de un masaje tradicional?",
-    "answer": "Próximamente disponible. Mientras tanto, escríbenos por WhatsApp y resolvemos tu duda al momento."
+    "answer": "Próximamente disponible. Mientras tanto, escríbenos por email o desde la página de contacto y resolvemos tu duda."
   },
   {
     "id": "cuatromanos-3",
     "group": "cuatro-manos",
     "order": 3,
     "question": "¿Cómo se coordinan los dos terapeutas durante el masaje?",
-    "answer": "Próximamente disponible. Mientras tanto, escríbenos por WhatsApp y resolvemos tu duda al momento."
+    "answer": "Próximamente disponible. Mientras tanto, escríbenos por email o desde la página de contacto y resolvemos tu duda."
   },
   {
     "id": "cuatromanos-4",
     "group": "cuatro-manos",
     "order": 4,
     "question": "¿Es más intenso un masaje a cuatro manos?",
-    "answer": "Próximamente disponible. Mientras tanto, escríbenos por WhatsApp y resolvemos tu duda al momento."
+    "answer": "Próximamente disponible. Mientras tanto, escríbenos por email o desde la página de contacto y resolvemos tu duda."
   },
   {
     "id": "cuatromanos-5",
     "group": "cuatro-manos",
     "order": 5,
     "question": "¿Es adecuado para personas con dolencias físicas específicas?",
-    "answer": "Próximamente disponible. Mientras tanto, escríbenos por WhatsApp y resolvemos tu duda al momento."
+    "answer": "Próximamente disponible. Mientras tanto, escríbenos por email o desde la página de contacto y resolvemos tu duda."
   },
 
   {
@@ -112,34 +112,34 @@
     "group": "regala",
     "order": 1,
     "question": "¿Cómo funciona el sistema de vale regalo?",
-    "answer": "Próximamente disponible. Mientras tanto, escríbenos por WhatsApp y resolvemos tu duda al momento."
+    "answer": "Próximamente disponible. Mientras tanto, escríbenos por email o desde la página de contacto y resolvemos tu duda."
   },
   {
     "id": "regala-2",
     "group": "regala",
     "order": 2,
     "question": "¿Cuánto tiempo tiene de validez el vale regalo?",
-    "answer": "Próximamente disponible. Mientras tanto, escríbenos por WhatsApp y resolvemos tu duda al momento."
+    "answer": "Próximamente disponible. Mientras tanto, escríbenos por email o desde la página de contacto y resolvemos tu duda."
   },
   {
     "id": "regala-3",
     "group": "regala",
     "order": 3,
     "question": "¿Cómo se entrega el vale regalo?",
-    "answer": "Próximamente disponible. Mientras tanto, escríbenos por WhatsApp y resolvemos tu duda al momento."
+    "answer": "Próximamente disponible. Mientras tanto, escríbenos por email o desde la página de contacto y resolvemos tu duda."
   },
   {
     "id": "regala-4",
     "group": "regala",
     "order": 4,
     "question": "¿El vale regalo es transferible a otra persona?",
-    "answer": "Próximamente disponible. Mientras tanto, escríbenos por WhatsApp y resolvemos tu duda al momento."
+    "answer": "Próximamente disponible. Mientras tanto, escríbenos por email o desde la página de contacto y resolvemos tu duda."
   },
   {
     "id": "regala-5",
     "group": "regala",
     "order": 5,
     "question": "¿Puedo incluir un mensaje especial en el vale regalo?",
-    "answer": "Próximamente disponible. Mientras tanto, escríbenos por WhatsApp y resolvemos tu duda al momento."
+    "answer": "Próximamente disponible. Mientras tanto, escríbenos por email o desde la página de contacto y resolvemos tu duda."
   }
 ]

@@ -97,14 +97,8 @@ const year = new Date().getFullYear();
         <p>{SITE_CONFIG.address.street}</p>
         <p>{SITE_CONFIG.address.locality}, {SITE_CONFIG.address.postalCode}</p>
       </address>
-      <a
-        href={SITE_CONFIG.whatsapp}
-        class="site-footer__phone"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Llamar o escribir a ${SITE_CONFIG.telephone}`}
-      >
-        {SITE_CONFIG.telephone}
+      <a href={`mailto:${SITE_CONFIG.email}`} class="site-footer__email">
+        {SITE_CONFIG.email}
       </a>
     </div>
 
@@ -256,7 +250,7 @@ const year = new Date().getFullYear();
     }
   }
 
-  .site-footer__phone {
+  .site-footer__email {
     display: inline-block;
     margin-top: var(--vrm-space-sm);
     font-size: var(--vrm-font-size-sm);

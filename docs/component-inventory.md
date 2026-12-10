@@ -14,7 +14,7 @@
 
 3 grupos, 16 componentes:
 
-- **Layout** (4): Header, Footer, WhatsAppFloating, SEO.
+- **Layout** (4): Header, Footer, BackToTop, SEO. (`WhatsAppFloating` se retiró en 2026-12 al dar de baja el teléfono del negocio.)
 - **Sections** (8): Section, HeroBanner, PriceCard, CardCTA, IconBox, AccordionFAQ, Reviews, ImageCarousel.
 - **Interactive** (3): Dialog, LegalDialog, ContactForm.  · **Booking**: BookingDialog (`src/components/booking/`) + librería `src/lib/booking/*.ts`.
 
@@ -104,7 +104,7 @@ interface Props {
 - 4 columnas (grid responsive):
   1. Logo + slogan corto.
   2. Ubicación (dirección + enlace mapa).
-  3. Contacto (teléfono + email + WhatsApp).
+  3. Contacto (email). Sin teléfono ni WhatsApp desde 2026-12.
   4. Redes sociales (Instagram + IconBox).
 - Línea inferior: copyright + 3 links legales (que disparan LegalDialog).
 
@@ -115,24 +115,9 @@ interface Props {
 
 ---
 
-## `WhatsAppFloating.astro`
+## `WhatsAppFloating.astro` — retirado
 
-**Path:** `src/components/layout/WhatsAppFloating.astro`.
-
-**Función:** botón flotante con icono WhatsApp en bottom-right, ocupa todas las páginas.
-
-**Props:** ninguna.
-
-**Estructura:**
-- `<a href="https://wa.me/{telephone}" target="_blank" rel="noopener" aria-label="Abrir chat WhatsApp">`.
-- Icono SVG inline (no imagen externa).
-- Fixed bottom-right con z-index alto.
-- Animación pulse opcional con `prefers-reduced-motion: no-preference`.
-
-**Usado en:** BaseLayout.
-
-**Notas:**
-- En el WP estático actual era un widget Elementor pesado (`elementor-widget-contact-buttons-var-5`). Aquí ~30 líneas.
+Eliminado en 2026-12: el número del negocio se dio de baja y el contacto pasa a ser por email y formulario.
 
 ---
 
@@ -561,7 +546,7 @@ Tabla maestra (se mantiene actualizada durante B4–B6):
 | BaseLayout | ⏳ pendiente B2 | |
 | Header | ⏳ pendiente B4 | |
 | Footer | ⏳ pendiente B4 | |
-| WhatsAppFloating | ⏳ pendiente B4 | |
+| WhatsAppFloating | retirado (2026-12) | sin teléfono del negocio |
 | Section | ⏳ pendiente B5 | |
 | HeroBanner | ⏳ pendiente B5 | |
 | PriceCard | ⏳ pendiente B5 | |

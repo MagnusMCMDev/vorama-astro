@@ -301,9 +301,8 @@ if (!accessKey) {
     <h3>No se pudo enviar</h3>
     <p>
       Ha ocurrido un error. Por favor, inténtalo de nuevo o
-      <a href={SITE_CONFIG.whatsapp} target="_blank" rel="noopener noreferrer">
-        escríbenos por WhatsApp
-      </a>.
+      escríbenos a
+      <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>.
     </p>
     <button type="button" class="contact-form__retry" data-retry-btn>
       Intentar de nuevo

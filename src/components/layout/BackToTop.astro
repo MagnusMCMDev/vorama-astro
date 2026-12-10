@@ -2,7 +2,6 @@
 /**
  * Botón flotante "volver arriba".
  * Visible sólo cuando el usuario ha hecho scroll una pantalla.
- * Se posiciona debajo del botón flotante de WhatsApp.
  */
 ---
 
@@ -32,8 +31,7 @@
 <style>
   .back-to-top {
     position: fixed;
-    /* Se posiciona justo debajo del WhatsApp (bottom + alto + gap) */
-    bottom: calc(var(--vrm-space-lg) + 60px + var(--vrm-space-sm));
+    bottom: var(--vrm-space-lg);
     right: var(--vrm-space-lg);
     z-index: 200;
     display: flex;

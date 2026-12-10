@@ -13,7 +13,7 @@ Permitir a un visitante de la web reservar una sesión de masaje en 4 pasos:
 3. Rellenar sus datos.
 4. Enviar la solicitud → Miguel recibe email.
 
-Tras el envío, Miguel se pone en contacto por WhatsApp para confirmar y coordinar el pago en metálico.
+Tras el envío, Miguel se pone en contacto con el cliente para confirmar y coordinar el pago en metálico.
 
 ---
 
@@ -207,7 +207,7 @@ Razón de cachear por mes: el `CalendarPicker` carga un mes entero a la vez; nav
 1. Ir a https://web3forms.com/.
 2. Introducir email destino (el de Miguel) → recibir Access Key por email.
 3. Verificar el email.
-4. Opcional: configurar autoresponder (no usado por defecto en este proyecto; toda comunicación al cliente es manual por WhatsApp).
+4. Opcional: configurar autoresponder (no usado por defecto en este proyecto; toda comunicación al cliente es manual).
 5. Copiar la Access Key.
 
 ### 6.2. Llamada cliente
@@ -313,24 +313,24 @@ export const BookingRequestSchema = z.object({
 ### Paso 4 — Resumen
 
 - Recap: servicio + fecha + hora + datos cliente.
-- Aviso: "Tras enviar, Miguel se pondrá en contacto por WhatsApp para confirmar la cita y coordinar el pago en metálico."
+- Aviso: "Tras enviar, Miguel se pondrá en contacto contigo para confirmar la cita y coordinar el pago en metálico."
 - "Atrás" → formulario. "Confirmar solicitud" → submit.
 
 ### Paso 5a — Éxito
 
 - Icono check.
-- Texto: "¡Solicitud recibida! Miguel te contactará por WhatsApp en breve para confirmar tu reserva."
+- Texto: "¡Solicitud recibida! Miguel se pondrá en contacto contigo en breve para confirmar tu reserva."
 - Botón "Cerrar".
 
 ### Paso 5b — Error
 
 - Icono error.
 - Texto según `code`:
-  - `GCAL_DOWN`: "No hemos podido comprobar la disponibilidad ahora mismo. Inténtalo de nuevo o escríbenos por WhatsApp."
-  - `SUBMIT_FAILED`: "No hemos podido enviar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp."
-  - `OFFLINE`: "Parece que no hay conexión. Comprueba tu internet o escríbenos por WhatsApp."
+  - `GCAL_DOWN`: "No hemos podido comprobar la disponibilidad ahora mismo. Inténtalo de nuevo o escríbenos por email."
+  - `SUBMIT_FAILED`: "No hemos podido enviar tu solicitud. Inténtalo de nuevo o escríbenos por email."
+  - `OFFLINE`: "Parece que no hay conexión. Comprueba tu internet o escríbenos por email."
   - `INVALID_SLOT`: "Ese horario ya no está disponible. Por favor, elige otro."
-- Acciones: "Reintentar" + "Abrir WhatsApp" (link a `wa.me/<TELEFONO>` con texto pre-rellenado).
+- Acciones: "Reintentar" + "Escribir un email" (link `mailto:` a `SITE_CONFIG.email` con el asunto pre-rellenado).
 
 ---
 
@@ -357,7 +357,7 @@ PUBLIC_BOOKING_TIMEZONE=Europe/Madrid
 - Finalidad: gestionar la solicitud de reserva.
 - Plazo: el email queda en la bandeja de Miguel; no hay almacenamiento adicional.
 - Encargados de tratamiento: Google (Calendar API), Web3Forms.
-- Derechos ARCO: contactar a través de email/WhatsApp publicados en `/legal/privacidad/`.
+- Derechos ARCO: contactar a través del email o del formulario publicados en `/legal/privacidad/`.
 - Consent obligatorio en el formulario, con link a `/legal/privacidad/`.
 - Sin cookies. Sin localStorage permanente. Solo sessionStorage para caché efímera de freebusy.
 

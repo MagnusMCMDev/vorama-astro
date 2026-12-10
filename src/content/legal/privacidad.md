@@ -1,6 +1,6 @@
 ---
 title: Política de Privacidad
-lastUpdated: "2026-09-23"
+lastUpdated: "2026-12-10"
 ---
 
 ## I. POLÍTICA DE PRIVACIDAD Y PROTECCIÓN DE DATOS
@@ -18,8 +18,6 @@ Esta política de privacidad está adaptada a la normativa española y europea v
 ### Identidad del responsable del tratamiento de los datos personales
 
 El responsable del tratamiento de los datos personales recogidos en Voramà Terapias es Miguel Cerdá Martínez (en adelante, Responsable del tratamiento). Puede contactar con él en:
-
-**Teléfono y WhatsApp:** 623 941 891
 
 **Email:** vorama.terapias@gmail.com
 
@@ -57,7 +55,7 @@ En la solicitud de reserva se pregunta, además, si el Usuario tiene alguna lesi
 - **Formulario de contacto:** el consentimiento del Usuario (artículo 6.1.a del RGPD), que presta al marcar la casilla de aceptación antes de enviarlo.
 - **Datos de salud de la solicitud de reserva:** el consentimiento explícito del Usuario (artículo 9.2.a del RGPD), que presta marcando la casilla específica que aparece cuando indica que tiene un problema de salud. Sin ese consentimiento no se puede enviar la descripción.
 
-El Usuario puede retirar su consentimiento en cualquier momento a través del formulario de contacto, por email o por teléfono o WhatsApp, sin que ello afecte a la licitud del tratamiento anterior a la retirada.
+El Usuario puede retirar su consentimiento en cualquier momento a través del formulario de contacto o por email, sin que ello afecte a la licitud del tratamiento anterior a la retirada.
 
 ### Fines del tratamiento a que se destinan los datos personales
 
@@ -99,7 +97,7 @@ El Usuario tiene sobre Voramà Terapias y podrá ejercer frente al Responsable d
 - **Derecho de oposición:** que no se lleve a cabo el tratamiento de sus datos de carácter personal.
 - **Derecho a no ser objeto de una decisión basada únicamente en el tratamiento automatizado.**
 
-Para ejercitar sus derechos, el Usuario podrá dirigirse al Responsable del tratamiento, con la referencia **«RGPD-vorama.es»**, a través del formulario de contacto del Sitio Web, por email a vorama.terapias@gmail.com o por teléfono o WhatsApp en el 623 941 891.
+Para ejercitar sus derechos, el Usuario podrá dirigirse al Responsable del tratamiento, con la referencia **«RGPD-vorama.es»**, a través del formulario de contacto del Sitio Web o por email a vorama.terapias@gmail.com.
 
 ### Reclamaciones ante la autoridad de control
 

@@ -1,6 +1,6 @@
 ---
 title: Aviso Legal
-lastUpdated: "2026-09-23"
+lastUpdated: "2026-12-10"
 ---
 
 ## I. INFORMACIÓN GENERAL
@@ -8,8 +8,6 @@ lastUpdated: "2026-09-23"
 En cumplimiento con el deber de información dispuesto en la Ley 34/2002 de Servicios de la Sociedad de la Información y el Comercio Electrónico (LSSI-CE) de 11 de julio, se facilitan a continuación los siguientes datos de información general de este sitio web:
 
 La titularidad de este sitio web, vorama.es, (en adelante, Sitio Web) la ostenta: **Miguel Cerdá Martínez**, cuyos datos de contacto son:
-
-**Teléfono y WhatsApp:** 623 941 891
 
 **Email:** vorama.terapias@gmail.com
 

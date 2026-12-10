@@ -10,7 +10,7 @@ import { SITE_CONFIG } from '~/config/site';
 
 <BaseLayout
   title="Contacto — Voramà Terapias"
-  description="Contacta con Voramà Terapias para reservar tu masaje californiano en Barcelona. Email, WhatsApp, Instagram y formulario."
+  description="Contacta con Voramà Terapias para reservar tu masaje californiano en Barcelona. Por email, Instagram o con el formulario de contacto."
 >
   <PageHeader title="Contacto" />
 
@@ -22,15 +22,9 @@ import { SITE_CONFIG } from '~/config/site';
     <div class="contact-channels">
       <IconBox
         icon="mail"
-        title="vorama.terapias@gmail.com"
+        title={SITE_CONFIG.email}
         description="Escríbeme un correo"
-        href="mailto:vorama.terapias@gmail.com"
-      />
-      <IconBox
-        icon="whatsapp"
-        title="WhatsApp"
-        description={SITE_CONFIG.telephone}
-        href={`https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent('Quiero más información')}`}
+        href={`mailto:${SITE_CONFIG.email}`}
       />
       <IconBox
         icon="instagram"
@@ -59,8 +53,7 @@ import { SITE_CONFIG } from '~/config/site';
         <h3 class="location__title">Masaje Californiano | Voramà</h3>
         <address class="location__address">
           Carrer de Sant Antoni Maria Claret, 51, local 3 Despacho 3<br />
-          Gracia, 08025 Barcelona<br />
-          <a href={`tel:${SITE_CONFIG.telephone.replace(/\s/g, '')}`}>{SITE_CONFIG.telephone.replace('+34 ', '')}</a>
+          Gracia, 08025 Barcelona
         </address>
         <MapEmbed query="Carrer de Sant Antoni Maria Claret 51, Barcelona" title="Voramà — Sant Antoni Maria Claret 51" />
       </article>

@@ -227,13 +227,17 @@ export function renderSlots(slots: Slot[], selectedSlot: Slot | null): string {
   return `<ul class="bw-slots" aria-label="Horarios disponibles">${items}</ul>`;
 }
 
+/** Enlace `mailto:` de contacto, con el asunto de reserva ya puesto. */
+function mailtoHref(email: string): string {
+  return `mailto:${encodeURI(email)}?subject=${encodeURIComponent('Reserva de masaje')}`;
+}
+
 /** Aviso cuando el mes mostrado no tiene ningún hueco reservable (agenda bloqueada o completa). */
-export function renderEmptyMonth(year: number, month0: number, whatsapp: string): string {
-  const waHref = `https://wa.me/${whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent('Hola, quiero reservar una sesión de masaje')}`;
+export function renderEmptyMonth(year: number, month0: number, email: string): string {
   return `
     <div class="bw-empty bw-empty--month" role="status">
       <p>No hay horarios disponibles para reservar online en ${MONTHS[month0]} ${year}.</p>
-      <p>Puedes mirar otro mes o escribirnos por <a href="${waHref}" target="_blank" rel="noopener" class="bw-link">WhatsApp</a>.</p>
+      <p>Puedes mirar otro mes o escribirnos a <a href="${mailtoHref(email)}" class="bw-link">${esc(email)}</a>.</p>
     </div>`;
 }
 
@@ -355,7 +359,7 @@ export function renderSummary(slot: Slot, form: FormState, isSubmitting: boolean
         ${form.notes ? `<div class="bw-summary__row"><dt>Notas</dt><dd>${esc(form.notes)}</dd></div>` : ''}
       </dl>
       <p class="bw-summary__notice">
-        Tras enviar, <strong>Miguel te contactará por WhatsApp</strong> para confirmar la cita y coordinar el pago en metálico.
+        Tras enviar, <strong>Miguel se pondrá en contacto contigo</strong> para confirmar la cita y coordinar el pago en metálico.
       </p>
       <div class="bw-form__actions">
         <button type="button" class="bw-btn bw-btn--ghost" data-bw-back>← Atrás</button>
@@ -373,23 +377,22 @@ export function renderSuccess(): string {
     <div class="bw-end bw-end--success">
       <svg class="bw-end__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11.5 14.5 16 9.5"/></svg>
       <h3 class="bw-end__title">¡Solicitud recibida!</h3>
-      <p class="bw-end__text">Miguel te contactará por <strong>WhatsApp</strong> en breve para confirmar tu reserva.</p>
+      <p class="bw-end__text">Miguel se pondrá en contacto contigo en breve para confirmar tu reserva.</p>
     </div>`;
 }
 
 // ── Paso 5b: Error ────────────────────────────────────────────────────────────
 
 const ERROR_MESSAGES: Record<string, string> = {
-  GCAL_DOWN:    'No hemos podido comprobar la disponibilidad. Inténtalo de nuevo o escríbenos por WhatsApp.',
-  SUBMIT_FAILED:'No hemos podido enviar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp.',
-  OFFLINE:      'Parece que no hay conexión a internet. Comprueba tu red o escríbenos por WhatsApp.',
+  GCAL_DOWN:    'No hemos podido comprobar la disponibilidad. Inténtalo de nuevo o escríbenos por email.',
+  SUBMIT_FAILED:'No hemos podido enviar tu solicitud. Inténtalo de nuevo o escríbenos por email.',
+  OFFLINE:      'Parece que no hay conexión a internet. Comprueba tu red o escríbenos por email.',
   INVALID_SLOT: 'Ese horario ya no está disponible. Por favor, elige otra hora.',
   RATE_LIMIT:   'Solicitud ya enviada, espera un momento antes de intentarlo de nuevo.',
 };
 
-export function renderError(code: string, whatsapp: string): string {
+export function renderError(code: string, email: string): string {
   const msg = ERROR_MESSAGES[code] ?? ERROR_MESSAGES['SUBMIT_FAILED'];
-  const waHref = `https://wa.me/${whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent('Hola, quiero reservar una sesión de masaje')}`;
   return `
     <div class="bw-end bw-end--error">
       <svg class="bw-end__icon bw-end__icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -397,7 +400,7 @@ export function renderError(code: string, whatsapp: string): string {
       <p class="bw-end__text">${esc(msg)}</p>
       <div class="bw-form__actions bw-form__actions--center">
         <button type="button" class="bw-btn bw-btn--ghost" data-bw-retry>Reintentar</button>
-        <a href="${waHref}" target="_blank" rel="noopener" class="bw-btn bw-btn--wa">WhatsApp</a>
+        <a href="${mailtoHref(email)}" class="bw-btn bw-btn--primary">Escribir un email</a>
       </div>
     </div>`;
 }

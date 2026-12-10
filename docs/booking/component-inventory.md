@@ -102,7 +102,7 @@
 
 **Props:** ninguna (mensaje estático).
 
-**Copy:** "Hemos recibido tu solicitud. Miguel te contactará por WhatsApp en breve para confirmar."
+**Copy:** "¡Solicitud recibida! Miguel se pondrá en contacto contigo en breve para confirmar tu reserva."
 
 **Acción:** botón "Cerrar" cierra el dialog. Sin opción de "volver atrás".
 
@@ -114,7 +114,7 @@
 
 **Props:** `code: 'GCAL_DOWN' | 'SUBMIT_FAILED' | 'OFFLINE' | 'INVALID_SLOT'`.
 
-**Acciones:** "Reintentar" (vuelve al paso anterior y reintenta) + CTA secundaria "Contactar por WhatsApp" (link a `wa.me/<TELEFONO>`).
+**Acciones:** "Reintentar" (vuelve al paso anterior y reintenta) + CTA secundaria "Escribir un email" (link `mailto:` a `SITE_CONFIG.email`).
 
 ---
 

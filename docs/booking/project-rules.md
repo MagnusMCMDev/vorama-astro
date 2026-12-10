@@ -104,7 +104,7 @@ Checklist obligatoria antes de hacer el swap `CalendlyDialog` → `BookingDialog
 - [ ] Smoke test manual: abrir widget desde Header desktop, Header mobile, ReservaCard de cada servicio, botón Sobre Mí. Comprobar que el `serviceId` correcto se pasa.
 - [ ] Smoke test manual: solicitar una reserva real → confirmar que llega el email a Miguel → confirmar que aparece su evento manualmente en GCal y que la siguiente consulta al widget marca ese slot como ocupado.
 - [ ] Probar 3 navegadores: Chrome, Safari, Firefox. Probar al menos un mobile real (iOS Safari).
-- [ ] Probar offline: el widget muestra `BookingError` con CTA WhatsApp.
+- [ ] Probar offline: el widget muestra `BookingError` con CTA de email.
 - [ ] Verificar que la API key Google está restringida por referrer al dominio final.
 - [ ] Eliminar todas las referencias a `calendly.com` y al script `widget.js`.
 - [ ] Build limpio sin warnings de TypeScript ni de Astro.

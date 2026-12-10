@@ -49,8 +49,6 @@ export const SLOT_STEP_MIN      = optionalEnvInt('PUBLIC_BOOKING_SLOT_STEP_MIN',
 /** Zona horaria usada para mostrar fechas/horas al usuario. */
 export const TIMEZONE           = optionalEnvStr('PUBLIC_BOOKING_TIMEZONE', 'Europe/Madrid');
 
-/** Teléfono WhatsApp para el CTA de fallback en errores. */
-export const WHATSAPP_NUMBER    = optionalEnvStr('PUBLIC_BOOKING_WHATSAPP', '+34623941891');
 
 // ── URLs externas ─────────────────────────────────────────────────────────────
 

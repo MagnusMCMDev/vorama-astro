@@ -1,6 +1,6 @@
 ---
 title: Política de Cookies
-lastUpdated: "2026-09-23"
+lastUpdated: "2026-12-10"
 ---
 
 Esta Política de Cookies explica qué información se guarda en el dispositivo del Usuario cuando visita el Sitio Web de Voramà Terapias.
@@ -25,7 +25,7 @@ Estos datos no identifican al Usuario, no se envían a ningún servidor y son ne
 
 ## Enlaces a redes sociales
 
-Los enlaces a Instagram, Facebook y WhatsApp son enlaces normales: no se carga nada de esas redes hasta que el Usuario hace clic, y a partir de ese momento se aplican sus propias políticas.
+Los enlaces a Instagram y Facebook son enlaces normales: no se carga nada de esas redes hasta que el Usuario hace clic, y a partir de ese momento se aplican sus propias políticas.
 
 ## Cómo borrar o bloquear el almacenamiento
 

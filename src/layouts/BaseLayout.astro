@@ -8,7 +8,6 @@ import brygadaFontUrl from '~/assets/fonts/brygada1918-latin.woff2?url';
 // Componentes de layout presentes en todas las páginas
 import Header from '~/components/layout/Header.astro';
 import Footer from '~/components/layout/Footer.astro';
-import WhatsAppFloating from '~/components/layout/WhatsAppFloating.astro';
 import BackToTop from '~/components/layout/BackToTop.astro';
 // Diálogos interactivos — disponibles en todas las páginas
 import BookingDialog from '~/components/booking/BookingDialog.astro';
@@ -141,7 +140,6 @@ const base = import.meta.env.BASE_URL;
       <slot />
     </main>
     <Footer />
-    <WhatsAppFloating />
     <BackToTop />
     <!-- ── Diálogos globales ────────────────────────────────── -->
     <BookingDialog />

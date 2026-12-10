@@ -1,7 +1,7 @@
 // ============================================================
 // site.ts — Single source of truth de datos del negocio
 // Usado en JSON-LD, Header, Footer y SEO.
-// Cambiar aquí si cambia el nombre, teléfono, dirección, etc.
+// Cambiar aquí si cambia el nombre, el email, la dirección, etc.
 // ============================================================
 
 export const SITE_NAME = 'Voramà Terapias';
@@ -16,10 +16,8 @@ export const SITE_CONFIG = {
   url: SITE_URL,
   description:
     'Centro de masaje californiano en Barcelona. Sesiones individuales, a cuatro manos, en pareja y para eventos corporativos.',
-  telephone: '+34 623 94 18 91',
-  whatsapp: 'https://wa.me/34623941891',
-  whatsappDigits: '34623941891',
-  email: '', // sin email público — contacto solo por WA/formulario
+  // Sin teléfono público desde 2026-12: el contacto es por email y formulario.
+  email: 'vorama.terapias@gmail.com',
   address: {
     street: 'Carrer de Sant Antoni Maria Claret, 51, local 3 Despacho 3',
     locality: 'Barcelona',

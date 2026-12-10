@@ -50,7 +50,8 @@ describe('widget de reservas — recuperación de errores', () => {
     expect(container.querySelectorAll('.bw-cal__btn').length).toBe(0);
     const msg = container.querySelector('.bw-empty--month');
     expect(msg?.textContent).toContain('junio 2026');
-    expect(msg?.querySelector('a[href^="https://wa.me/"]')).not.toBeNull();
+    expect(msg?.querySelector('a[href^="mailto:vorama.terapias@gmail.com"]')).not.toBeNull();
+    expect(container.querySelector('a[href*="wa.me"]')).toBeNull();
   });
 });
 

@@ -10,7 +10,7 @@ const b = base.replace(/\/$/, '');
 
 <BaseLayout
   title="Aprende Masaje Californiano — Voramà Terapias"
-  description="Aprende los fundamentos del masaje californiano. Próximamente formaciones y talleres en Barcelona. Avísate por WhatsApp."
+  description="Aprende los fundamentos del masaje californiano. Próximamente formaciones y talleres en Barcelona. Escríbenos y te avisamos."
 >
   <PageHeader title="Aprende Masaje Californiano" />
 
@@ -23,12 +23,12 @@ const b = base.replace(/\/$/, '');
         distingue a esta técnica de cualquier otro masaje.
       </p>
       <p>
-        Si te interesa apuntarte cuando esté listo, escríbenos por WhatsApp y te avisaremos en
+        Si te interesa apuntarte cuando esté listo, escríbenos y te avisaremos en
         cuanto abramos inscripciones.
       </p>
       <div class="placeholder__ctas">
-        <a class="btn-primary" href={`https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent('Hola, quiero más info sobre las formaciones de masaje californiano')}`} target="_blank" rel="noopener noreferrer">
-          Avisadme por WhatsApp
+        <a class="btn-primary" href={`mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent('Formaciones de masaje californiano')}`}>
+          Avisadme por email
         </a>
         <a class="btn-secondary" href={`${b}/sobre-masaje-californiano/`}>
           Saber más sobre el masaje

@@ -107,7 +107,7 @@ Estos IDs son contractuales: aparecen en el código, en `services.json`, en `ava
 Tres categorías:
 
 1. **Validación de input** (cliente rellena mal el formulario): mensaje inline junto al campo, `aria-describedby`. No se cambia de paso.
-2. **Error externo recuperable** (GCal o Web3Forms responden 5xx, timeout, sin red): mostrar `BookingError` con botón "Reintentar" + CTA secundaria a WhatsApp.
+2. **Error externo recuperable** (GCal o Web3Forms responden 5xx, timeout, sin red): mostrar `BookingError` con botón "Reintentar" + CTA secundaria por email.
 3. **Error fatal** (configuración rota, schemas inválidos en build): falla el build. No debe llegar a producción.
 
 Estructura de errores en código:
