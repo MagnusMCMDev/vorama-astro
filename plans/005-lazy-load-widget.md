@@ -67,7 +67,7 @@ dlg.addEventListener('vrm:dialog-open', () => {
     mountWidget(mount, lastOptions);
   } catch (err) {
     console.error('[BookingDialog] Error al montar el widget:', err);
-    const wa = 'https://wa.me/34623941891?text=' + encodeURIComponent('Hola, quiero reservar una sesión de masaje');
+    const wa = 'https://wa.me/[teléfono eliminado]?text=' + encodeURIComponent('Hola, quiero reservar una sesión de masaje');
     mount.innerHTML = `… fallback WhatsApp …`;
   }
 });
@@ -126,7 +126,7 @@ dlg.addEventListener('vrm:dialog-open', async () => {
     mountWidget(mount, lastOptions);
   } catch (err) {
     console.error('[BookingDialog] Error al montar el widget:', err);
-    const wa = 'https://wa.me/34623941891?text=' + encodeURIComponent('Hola, quiero reservar una sesión de masaje');
+    const wa = 'https://wa.me/[teléfono eliminado]?text=' + encodeURIComponent('Hola, quiero reservar una sesión de masaje');
     mount.innerHTML = `… (deja el fallback HTML existente sin cambios) …`;
   }
 });
@@ -186,7 +186,7 @@ Stop and report si:
 - Si en el futuro se precarga el widget (p.ej. `<link rel="modulepreload">` al
   hacer hover sobre "Reservar", imitando la estrategia `prefetch` de Astro),
   hacerlo aquí; el `import()` dinámico es compatible con modulepreload.
-- El teléfono del fallback (`34623941891`) sigue hardcodeado en este `catch`;
+- El teléfono del fallback (`[teléfono eliminado]`) sigue hardcodeado en este `catch`;
   el plan 008 lo centraliza. Si 008 ya se aplicó, respeta su referencia en vez
   de reintroducir el literal.
 - Un revisor debe confirmar que el handler quedó `async` y que `mountWidget` se

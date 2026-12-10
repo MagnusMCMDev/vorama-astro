@@ -154,7 +154,7 @@ Cada fase indica:
 1. **`Dialog.astro`** — base genérico con `<dialog>` nativo. Slot para contenido.
 2. **`LegalDialog.astro`** — usa Dialog. Recibe prop `slug` y carga el `.md` correspondiente de `getCollection('legal')`. 3 instancias en BaseLayout.
 3. **`CalendlyDialog.astro`** — usa Dialog. Carga `widget.js` lazily al abrir el dialog (`onclick={loadCalendlyOnce()}`). Mantiene el comportamiento actual del WP estático.
-4. **`ContactForm.astro`** — `<form action="https://wa.me/34623941891" method="GET" target="_blank">`. JS interceptor que lee campos y construye mensaje URL-encoded.
+4. **`ContactForm.astro`** — `<form action="https://wa.me/[teléfono eliminado]" method="GET" target="_blank">`. JS interceptor que lee campos y construye mensaje URL-encoded.
 
 **Entregable:** clic en "Reserva" abre Calendly; clic en footer abre dialog legal; form contacto envía a WhatsApp con mensaje pre-rellenado.
 

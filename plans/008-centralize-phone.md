@@ -19,8 +19,8 @@
 
 ## Why this matters
 
-El teléfono del negocio (`623941891`, en variantes `+34 623 94 18 91`,
-`34623941891`, `tel:+34623941891`) está repetido en al menos 8 archivos. Ya
+El teléfono del negocio (`[teléfono eliminado]`, en variantes `[teléfono eliminado]`,
+`[teléfono eliminado]`, `tel:[teléfono eliminado]`) está repetido en al menos 8 archivos. Ya
 existe una fuente única declarada para esto — `src/config/site.ts` con
 `SITE_CONFIG.telephone` y `SITE_CONFIG.whatsapp` — pero la mayoría de los enlaces
 no la usan. Si el número cambia (o si se descubre que estaba mal en una página),
@@ -39,22 +39,22 @@ centralizar TODO acoplaría módulos sin ganancia real.
 ```ts
 export const SITE_CONFIG = {
   ...
-  telephone: '+34 623 94 18 91',
-  whatsapp: 'https://wa.me/34623941891',
+  telephone: '[teléfono eliminado]',
+  whatsapp: 'https://wa.me/[teléfono eliminado]',
   ...
 } as const;
 ```
 
 - Literales hardcodeados a sustituir (verificados con grep):
-  - `src/pages/contacto/index.astro:30` → `description="+34 623 94 18 91"` (IconBox)
-  - `src/pages/contacto/index.astro:31` → `href="https://api.whatsapp.com/send?phone=+34623941891&text=Quiero%20m%C3%A1s%20informaci%C3%B3n"`
-  - `src/pages/contacto/index.astro:61` → `<a href="tel:+34623941891">623 941 891</a>`
-  - `src/pages/aprende-masaje-californiano/index.astro:29` → `href="https://wa.me/34623941891?text=Hola,%20quiero%20m%C3%A1s%20info%20sobre%20las%20formaciones%20de%20masaje%20californiano"`
-  - `src/components/booking/BookingDialog.astro:432` → `const wa = 'https://wa.me/34623941891?text=' + encodeURIComponent('Hola, quiero reservar una sesión de masaje');`
+  - `src/pages/contacto/index.astro:30` → `description="[teléfono eliminado]"` (IconBox)
+  - `src/pages/contacto/index.astro:31` → `href="https://api.whatsapp.com/send?phone=[teléfono eliminado]&text=Quiero%20m%C3%A1s%20informaci%C3%B3n"`
+  - `src/pages/contacto/index.astro:61` → `<a href="tel:[teléfono eliminado]">[teléfono eliminado]</a>`
+  - `src/pages/aprende-masaje-californiano/index.astro:29` → `href="https://wa.me/[teléfono eliminado]?text=Hola,%20quiero%20m%C3%A1s%20info%20sobre%20las%20formaciones%20de%20masaje%20californiano"`
+  - `src/components/booking/BookingDialog.astro:432` → `const wa = 'https://wa.me/[teléfono eliminado]?text=' + encodeURIComponent('Hola, quiero reservar una sesión de masaje');`
   - `src/pages/_dev/components.astro:147` → IconBox de WhatsApp (página dev; opcional)
 
 - Literales que se DEJAN (no in-scope para sustituir):
-  - `src/lib/booking/config.ts:53` → `WHATSAPP_NUMBER = optionalEnvStr('PUBLIC_BOOKING_WHATSAPP', '+34623941891')` — es el default override-able por entorno del subsistema de reservas.
+  - `src/lib/booking/config.ts:53` → `WHATSAPP_NUMBER = optionalEnvStr('PUBLIC_BOOKING_WHATSAPP', '[teléfono eliminado]')` — es el default override-able por entorno del subsistema de reservas.
   - `src/content/legal/aviso-legal.md:13` y `src/content/legal/privacidad.md:24` — contenido legal revisado.
 
 - `site.ts` es un módulo de constantes TS sin dependencias server-only; se puede
@@ -96,8 +96,8 @@ En `SITE_CONFIG` (site.ts), junto a `whatsapp`, añade un campo con los dígitos
 puros (para construir enlaces `wa.me`/`api.whatsapp.com` con texto):
 
 ```ts
-  whatsapp: 'https://wa.me/34623941891',
-  whatsappDigits: '34623941891',
+  whatsapp: 'https://wa.me/[teléfono eliminado]',
+  whatsappDigits: '[teléfono eliminado]',
 ```
 
 **Verify**: `grep -c "whatsappDigits" src/config/site.ts` → 1.
@@ -110,9 +110,9 @@ Asegúrate de que el frontmatter importa la config (si no lo hace ya):
 - Línea ~30 (IconBox description): `description={SITE_CONFIG.telephone}`
 - Línea ~31 (IconBox href): `href={`https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent('Quiero más información')}`}`
 - Línea ~61 (tel link): `<a href={`tel:${SITE_CONFIG.telephone.replace(/\s/g, '')}`}>{SITE_CONFIG.telephone.replace('+34 ', '')}</a>`
-  (muestra "623 94 18 91"; el `href` queda `tel:+34623941891`.)
+  (muestra "[teléfono eliminado]"; el `href` queda `tel:[teléfono eliminado]`.)
 
-**Verify**: `grep -c "623941891\|623 94 18 91" src/pages/contacto/index.astro` → 0.
+**Verify**: `grep -c "[teléfono eliminado]\|[teléfono eliminado]" src/pages/contacto/index.astro` → 0.
 
 ### Step 3: Sustituir en aprende-masaje-californiano/index.astro
 
@@ -121,7 +121,7 @@ falta, y sustituye el `href` (~L29):
 
 `href={`https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent('Hola, quiero más info sobre las formaciones de masaje californiano')}`}`
 
-**Verify**: `grep -c "623941891" src/pages/aprende-masaje-californiano/index.astro` → 0.
+**Verify**: `grep -c "[teléfono eliminado]" src/pages/aprende-masaje-californiano/index.astro` → 0.
 
 ### Step 4: Sustituir el literal del catch en BookingDialog.astro
 
@@ -139,7 +139,7 @@ Y sustituye la línea del `catch` (~L432):
 > siguen existiendo igual; solo cambia el literal por la interpolación. No
 > reintroduzcas un import estático del widget.
 
-**Verify**: `grep -c "34623941891" src/components/booking/BookingDialog.astro` → 0.
+**Verify**: `grep -c "[teléfono eliminado]" src/components/booking/BookingDialog.astro` → 0.
 
 ### Step 5 (opcional): _dev/components.astro
 
@@ -150,7 +150,7 @@ omitirlo sin afectar producción.
 ### Step 6: Verificación
 
 **Verify**: `npx astro check && npm run build` → exit 0.
-`grep -rn "623941891\|623 94 18 91" src/` → solo deben quedar: `src/config/site.ts` (canónico), `src/lib/booking/config.ts` (default de entorno), `src/content/legal/*.md` (contenido), y opcionalmente `src/pages/_dev/components.astro` si saltaste el Step 5.
+`grep -rn "[teléfono eliminado]\|[teléfono eliminado]" src/` → solo deben quedar: `src/config/site.ts` (canónico), `src/lib/booking/config.ts` (default de entorno), `src/content/legal/*.md` (contenido), y opcionalmente `src/pages/_dev/components.astro` si saltaste el Step 5.
 
 ## Test plan
 
@@ -167,7 +167,7 @@ Sin tests unitarios. Comprobación manual en `npm run preview`:
 ALL must hold:
 
 - [ ] `grep -c "whatsappDigits" src/config/site.ts` → 1
-- [ ] `grep -rn "623941891\|623 94 18 91" src/` → solo en site.ts, lib/booking/config.ts, content/legal/*.md (+ _dev si se omitió Step 5)
+- [ ] `grep -rn "[teléfono eliminado]\|[teléfono eliminado]" src/` → solo en site.ts, lib/booking/config.ts, content/legal/*.md (+ _dev si se omitió Step 5)
 - [ ] `npx astro check` exit 0
 - [ ] `npm run build` exit 0
 - [ ] `git status` sin archivos fuera del Scope

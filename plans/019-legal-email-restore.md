@@ -32,13 +32,13 @@ El NIF y la dirección personal **siguen fuera**: no los vuelvas a poner.
 
 - `src/content/legal/aviso-legal.md` (front matter `lastUpdated: "2026-09-23"`):
   - Línea 10: `La titularidad de este sitio web, vorama.es, (en adelante, Sitio Web) la ostenta: **Miguel Cerdá Martínez**, cuyos datos de contacto son:`
-  - Línea 12: `**Teléfono y WhatsApp:** 623 941 891`
+  - Línea 12: `**Teléfono y WhatsApp:** [teléfono eliminado]`
   - Línea 14: `## II. TÉRMINOS Y CONDICIONES GENERALES DE USO`
 - `src/content/legal/privacidad.md` (front matter `lastUpdated: "2026-09-23"`):
   - Línea 21: `El responsable del tratamiento … (en adelante, Responsable del tratamiento). Puede contactar con él en:`
-  - Línea 23: `**Teléfono y WhatsApp:** 623 941 891`
+  - Línea 23: `**Teléfono y WhatsApp:** [teléfono eliminado]`
   - Línea 25: `### Registro de Datos de Carácter Personal`
-  - Línea 83 (párrafo de derechos): `Para ejercitar sus derechos, el Usuario podrá dirigirse al Responsable del tratamiento, con la referencia **«RGPD-vorama.es»**, a través del formulario de contacto del Sitio Web o por teléfono o WhatsApp en el 623 941 891.`
+  - Línea 83 (párrafo de derechos): `Para ejercitar sus derechos, el Usuario podrá dirigirse al Responsable del tratamiento, con la referencia **«RGPD-vorama.es»**, a través del formulario de contacto del Sitio Web o por teléfono o WhatsApp en el [teléfono eliminado].`
 - Hoy el email no aparece en ningún `.md` de `src/content/legal/` y, fuera de ellos, solo en `src/pages/contacto/index.astro`.
 
 ## Commands you will need
@@ -75,11 +75,11 @@ cualquier otro fichero; `plans/`.
 
 ### Step 2: `aviso-legal.md`
 
-Justo después de la línea `**Teléfono y WhatsApp:** 623 941 891`, añade una línea en blanco y esta línea, de
+Justo después de la línea `**Teléfono y WhatsApp:** [teléfono eliminado]`, añade una línea en blanco y esta línea, de
 modo que el bloque quede así (una línea en blanco entre las dos):
 
 ```md
-**Teléfono y WhatsApp:** 623 941 891
+**Teléfono y WhatsApp:** [teléfono eliminado]
 
 **Email:** vorama.terapias@gmail.com
 ```
@@ -87,11 +87,11 @@ modo que el bloque quede así (una línea en blanco entre las dos):
 ### Step 3: `privacidad.md`
 
 1. En "### Identidad del responsable del tratamiento de los datos personales", haz lo mismo: tras
-   `**Teléfono y WhatsApp:** 623 941 891`, una línea en blanco y `**Email:** vorama.terapias@gmail.com`.
+   `**Teléfono y WhatsApp:** [teléfono eliminado]`, una línea en blanco y `**Email:** vorama.terapias@gmail.com`.
 2. Sustituye **todo** el párrafo de derechos (el que empieza por `Para ejercitar sus derechos`) por:
 
 ```md
-Para ejercitar sus derechos, el Usuario podrá dirigirse al Responsable del tratamiento, con la referencia **«RGPD-vorama.es»**, a través del formulario de contacto del Sitio Web, por email a vorama.terapias@gmail.com o por teléfono o WhatsApp en el 623 941 891.
+Para ejercitar sus derechos, el Usuario podrá dirigirse al Responsable del tratamiento, con la referencia **«RGPD-vorama.es»**, a través del formulario de contacto del Sitio Web, por email a vorama.terapias@gmail.com o por teléfono o WhatsApp en el [teléfono eliminado].
 ```
 
 ### Step 4: Fecha
@@ -104,7 +104,7 @@ vale `"2026-09-23"`: déjalo igual.
 **Verify**:
 - `grep -c "vorama.terapias@gmail.com" src/content/legal/privacidad.md` → `2` · `grep -c "vorama.terapias@gmail.com" src/content/legal/aviso-legal.md` → `1`
 - `grep -rn "NIF\|Dirección\|Correo electrónico:\|Email de contacto" src/content/legal/` → **sin resultados** (no vuelven el NIF ni la dirección)
-- `grep -c "623 941 891" src/content/legal/privacidad.md` → `2` · `grep -c "623 941 891" src/content/legal/aviso-legal.md` → `1`
+- `grep -c "[teléfono eliminado]" src/content/legal/privacidad.md` → `2` · `grep -c "[teléfono eliminado]" src/content/legal/aviso-legal.md` → `1`
 - `npm run check` → 0 errors · `npm test` → 22 passed · `npm run build` → 16 páginas
 - `grep -c "vorama.terapias@gmail.com" dist/aviso-legal/index.html dist/politica-de-privacidad/index.html` → `1` y `2` (cuenta líneas: cada párrafo del Markdown sale en su propia línea, y el email se enlaza solo como `mailto:`)
 - `git diff --stat` → solo los dos `.md`

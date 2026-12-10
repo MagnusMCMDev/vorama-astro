@@ -282,7 +282,7 @@ Antes de enviar cualquier formulario, el Usuario debe leer esta Política de Pri
 - `grep -c "Google Analytics\|1720/2007\|implicará la aceptación\|creado el día" src/content/legal/privacidad.md` → `0`
 - `grep -c "Web3Forms\|GitHub\|Transferencias internacionales\|6.1.b" src/content/legal/privacidad.md` → `≥4`
 - `grep -c "9.2.a" src/content/legal/privacidad.md` → `1` · `grep -c "problema de salud" src/content/legal/privacidad.md` → `≥2`
-- `git diff src/content/legal/privacidad.md | grep "^[-+]" | grep -c "623 941 891"` → `0` (no has tocado la identidad ni los derechos)
+- `git diff src/content/legal/privacidad.md | grep "^[-+]" | grep -c "[teléfono eliminado]"` → `0` (no has tocado la identidad ni los derechos)
 
 ### Step 4: Reescribir `cookies.md`
 

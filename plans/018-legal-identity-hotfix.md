@@ -45,7 +45,7 @@ por su posición y por anclas de texto que no los contienen.
     y termina en `y cuyos datos de contacto son:`.
   - Líneas 12-14: tres líneas de contacto que empiezan por `**Dirección:**`, `**Teléfono de contacto:**` y
     `**Email de contacto:**`.
-- El teléfono público del negocio (el que ya sale en toda la web) es `623 941 891`.
+- El teléfono público del negocio (el que ya sale en toda la web) es `[teléfono eliminado]`.
 - `LegalContent.astro` (plan 011) pinta "Última actualización" a partir de `lastUpdated`.
 
 ## Commands you will need
@@ -91,13 +91,13 @@ El responsable del tratamiento de los datos personales recogidos en Voramà Tera
 2. Sustituye las **tres** líneas 23-25 (Dirección, Teléfono, Email) por esta única línea:
 
 ```md
-**Teléfono y WhatsApp:** 623 941 891
+**Teléfono y WhatsApp:** [teléfono eliminado]
 ```
 
 3. Sustituye la línea 85 **y** las dos líneas 87-88 (y la línea en blanco entre ellas) por este único párrafo:
 
 ```md
-Para ejercitar sus derechos, el Usuario podrá dirigirse al Responsable del tratamiento, con la referencia **«RGPD-vorama.es»**, a través del formulario de contacto del Sitio Web o por teléfono o WhatsApp en el 623 941 891.
+Para ejercitar sus derechos, el Usuario podrá dirigirse al Responsable del tratamiento, con la referencia **«RGPD-vorama.es»**, a través del formulario de contacto del Sitio Web o por teléfono o WhatsApp en el [teléfono eliminado].
 ```
 
 4. Front matter: `lastUpdated: "2026-09-23"`.
@@ -113,7 +113,7 @@ La titularidad de este sitio web, vorama.es, (en adelante, Sitio Web) la ostenta
 2. Sustituye las **tres** líneas 12-14 por:
 
 ```md
-**Teléfono y WhatsApp:** 623 941 891
+**Teléfono y WhatsApp:** [teléfono eliminado]
 ```
 
 3. Front matter: `lastUpdated: "2026-09-23"`.
@@ -122,7 +122,7 @@ La titularidad de este sitio web, vorama.es, (en adelante, Sitio Web) la ostenta
 
 **Verify**:
 - `grep -rn "NIF\|Dirección\|Correo electrónico:\|Email de contacto\|@gmail" src/content/legal/` → **sin resultados**
-- `grep -c "623 941 891" src/content/legal/privacidad.md` → `2` · `grep -c "623 941 891" src/content/legal/aviso-legal.md` → `1`
+- `grep -c "[teléfono eliminado]" src/content/legal/privacidad.md` → `2` · `grep -c "[teléfono eliminado]" src/content/legal/aviso-legal.md` → `1`
 - `npm run check` → 0 errors · `npm test` → 22 passed · `npm run build` → 16 páginas
 - En el HTML construido tampoco quedan: `grep -c "con NIF\|@gmail" dist/politica-de-privacidad/index.html dist/aviso-legal/index.html` → `0` en ambos
 - `grep -c "23 de septiembre de 2026" dist/aviso-legal/index.html` → `1` (fecha de "Última actualización")
