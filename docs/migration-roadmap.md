@@ -1,5 +1,8 @@
 # Migration Roadmap — Voramà Astro (Fase B)
 
+> **Histórico**: plan de construcción previo al lanzamiento. No describe el sitio actual; no lo uses como referencia.
+> Estado real: `architecture.md`.
+
 > **Documento histórico.** Describe la migración de WordPress a Astro y el staging en
 > `magnusmcmdev.github.io/vorama-astro/`. El sitio está en producción en https://vorama.es
 > desde 2026-06 con `base: '/'`; las URLs de staging de este documento ya no son válidas.

@@ -1,5 +1,8 @@
 # Migration Roadmap — Sistema de Reservas Voramà
 
+> **Histórico**: plan de construcción previo al lanzamiento. No describe el sitio actual; no lo uses como referencia.
+> Estado real: `architecture.md`.
+
 > Plan por fases para construir el módulo de reservas y reemplazar Calendly. Cada fase tiene criterios de "done" verificables. Se ejecuta en este orden, sin saltos.
 
 ---

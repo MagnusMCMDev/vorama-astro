@@ -15,34 +15,13 @@
 ## 2. Estructura de carpetas
 
 ```
-src/
-├── content/
-│   └── booking/
-│       ├── services.json
-│       └── availability-rules.json
-├── lib/
-│   └── booking/
-│       ├── types.ts
-│       ├── schemas.ts
-│       ├── config.ts
-│       ├── availability.ts
-│       ├── gcal.ts
-│       └── submit.ts
-└── components/
-    └── booking/
-        ├── BookingDialog.astro
-        ├── BookingWidget.astro
-        ├── booking-widget.client.ts
-        ├── CalendarPicker.astro
-        ├── TimeSlotList.astro
-        ├── BookingForm.astro
-        ├── BookingSummary.astro
-        ├── BookingSuccess.astro
-        └── BookingError.astro
+src/content/booking/      services.json · availability-rules.json
+src/lib/booking/          types · config · validation · availability · gcal · submit · widget-state · widget-render (+ tests)
+src/components/booking/   BookingDialog.astro
 ```
 
 - **No mezclar** archivos del módulo con `src/components/sections/` o `src/components/interactive/`. Toda la lógica/UI de booking vive bajo `*/booking/`.
-- Todos los componentes booking son `.astro`. La lógica cliente reactiva vive en archivos `*.client.ts` aparte, importados con `<script>` en el componente.
+- La interfaz la pinta `widget-render.ts` (HTML) y la mueve `widget-state.ts`; `BookingDialog.astro` solo aporta el diálogo y los estilos.
 
 ---
 
@@ -52,7 +31,6 @@ src/
 
 - Componentes Astro: **PascalCase**. Ej: `CalendarPicker.astro`, `BookingForm.astro`.
 - Módulos TS de lib: **kebab-case** o nombre corto en minúsculas. Ej: `availability.ts`, `gcal.ts`, `submit.ts`. Coincide con el patrón existente del proyecto.
-- Scripts cliente acoplados a un componente: `nombre-componente.client.ts`. Ej: `booking-widget.client.ts`.
 - Datos en repo: **kebab-case.json**. Ej: `services.json`, `availability-rules.json`.
 
 ### Identificadores de servicio (`Service.id`)
@@ -69,7 +47,6 @@ Estos IDs son contractuales: aparecen en el código, en `services.json`, en `ava
 
 - Entidades: PascalCase singular. `Service`, `AvailabilityRule`, `Slot`, `BookingRequest`, `Customer`, `TimeRange`.
 - Tipos auxiliares: PascalCase descriptivos. `WeekdayKey` (`'0' | '1' | … | '6'`), `BookingStep` (`'calendar' | 'form' | 'summary' | 'success' | 'error'`).
-- Sufijo `Schema` para Zod: `ServiceSchema`, `BookingRequestSchema`.
 
 ### CSS
 
@@ -87,18 +64,11 @@ Estos IDs son contractuales: aparecen en el código, en `services.json`, en `ava
 
 ---
 
-## 4. Schemas Zod
+## 4. Validación
 
-- Todos los schemas viven en `src/lib/booking/schemas.ts` y se exportan junto con los tipos inferidos:
-
-  ```ts
-  export const ServiceSchema = z.object({ /* … */ });
-  export type Service = z.infer<typeof ServiceSchema>;
-  ```
-
-- Validación de datos en repo (`services.json`, `availability-rules.json`) se hace en `src/content.config.ts` via Content Collections con los mismos schemas reexportados.
-- Validación runtime del formulario (datos del cliente) usa `BookingRequestSchema` antes de cualquier POST.
-- Mensajes de error de Zod en español, definidos junto al schema con `.refine()` / `.string({ message: '…' })`.
+- Datos del repo: Zod en `src/content.config.ts` (solo build).
+- Datos del cliente: `validation.ts`. Es la única fuente: **no** dupliques reglas en el formulario ni en `submit.ts`.
+- Mensajes en español y en el campo que hay que corregir.
 
 ---
 

@@ -116,7 +116,7 @@ Para cada día D del mes consultado:
 - `SLOT_STEP_MIN = 15` (configurable en `config.ts`).
 - `BUFFER_MIN = 20` (env `PUBLIC_BOOKING_BUFFER_MIN`).
 - `MAX_DAYS_AHEAD = 60` (env `PUBLIC_BOOKING_MAX_DAYS_AHEAD`). El calendario no permite navegar más allá.
-- `TIMEZONE = 'Europe/Madrid'` (env `PUBLIC_BOOKING_TIMEZONE`). Usar `Intl.DateTimeFormat` para conversiones.
+- Zona horaria fija `Europe/Madrid`. Usar `Intl.DateTimeFormat` para conversiones.
 
 ---
 
@@ -234,54 +234,16 @@ Content-Type: application/json
 
 **Manejo de errores:**
 
-- `botcheck` no vacío → Web3Forms descarta silenciosamente; el cliente recibe `success: false`. Tratamos como éxito en UI (no avisar al bot) pero no hacemos nada.
+- `botcheck` no vacío → Web3Forms descarta silenciosamente; el cliente recibe `success: false`. El widget lo corta antes de enviar y muestra el error genérico, con el email como salida por si fuera una persona.
 - `4xx` con `success: false` → `BookingError('SUBMIT_FAILED', ...)` mostrar reintentar.
-- `5xx` o network → reintento 1 vez, luego `BookingError`.
+- `5xx` o network → error con «Reintentar» (sin reintento automático, para no duplicar solicitudes).
 
 ---
 
-## 7. Schemas Zod completos
+## 7. Validación
 
-```ts
-// src/lib/booking/schemas.ts
-
-import { z } from 'zod';
-
-export const TimeRangeSchema = z.object({
-  start: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Formato HH:mm'),
-  end:   z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Formato HH:mm'),
-});
-
-export const ServiceSchema = z.object({
-  id:          z.string().regex(/^[a-z0-9-]+$/),
-  name:        z.string().min(1),
-  durationMin: z.number().int().positive(),
-  priceEur:    z.number().int().nonnegative(),
-});
-
-export const AvailabilityRuleSchema = z.object({
-  serviceId: z.string().regex(/^[a-z0-9-]+$/),
-  weekly: z.record(
-    z.enum(['0', '1', '2', '3', '4', '5', '6']),
-    z.array(TimeRangeSchema)
-  ),
-});
-
-export const CustomerSchema = z.object({
-  name:        z.string().min(2, 'Indica tu nombre').max(80),
-  email:       z.string().email('Email no válido'),
-  phone:       z.string().min(7, 'Teléfono no válido').max(20),
-  notes:       z.string().max(500).optional(),
-  consentRgpd: z.literal(true, { errorMap: () => ({ message: 'Debes aceptar la política de privacidad' }) }),
-});
-
-export const BookingRequestSchema = z.object({
-  serviceId:  z.string().regex(/^[a-z0-9-]+$/),
-  startISO:   z.string().datetime({ offset: true }),
-  customer:   CustomerSchema,
-  hp_website: z.literal('', { errorMap: () => ({ message: '' }) }), // honeypot, debe quedar vacío
-});
-```
+- Datos del repo (`services.json`, `availability-rules.json`): Zod en `src/content.config.ts`, en build.
+- Datos del cliente: `src/lib/booking/validation.ts`, única fuente para el formulario y el envío.
 
 ---
 
@@ -344,7 +306,8 @@ PUBLIC_GCAL_CALENDAR_ID=
 PUBLIC_WEB3FORMS_KEY=
 PUBLIC_BOOKING_BUFFER_MIN=20
 PUBLIC_BOOKING_MAX_DAYS_AHEAD=60
-PUBLIC_BOOKING_TIMEZONE=Europe/Madrid
+PUBLIC_BOOKING_MIN_ADVANCE_HOURS=24
+PUBLIC_BOOKING_SLOT_STEP_MIN=15
 ```
 
 `config.ts` lanza error fatal si falta cualquiera de las 3 primeras (las claves obligatorias).
@@ -353,15 +316,15 @@ PUBLIC_BOOKING_TIMEZONE=Europe/Madrid
 
 ## 10. Privacidad y RGPD
 
-- Datos recogidos: nombre, email, teléfono, notas opcionales.
+- Datos recogidos: nombre, email, teléfono, salud (con consentimiento explícito) y notas opcionales.
 - Finalidad: gestionar la solicitud de reserva.
 - Plazo: el email queda en la bandeja de Miguel; no hay almacenamiento adicional.
 - Encargados de tratamiento: Google (Calendar API), Web3Forms.
-- Derechos ARCO: contactar a través del email o del formulario publicados en `/legal/privacidad/`.
-- Consent obligatorio en el formulario, con link a `/legal/privacidad/`.
+- Derechos ARCO: contactar a través del email o del formulario publicados en `/politica-de-privacidad/`.
+- Consent obligatorio en el formulario, con link a `/politica-de-privacidad/`.
 - Sin cookies. Sin localStorage permanente. Solo sessionStorage para caché efímera de freebusy.
 
-Actualizar la página `/legal/privacidad/` (colección `legal`) para reflejar:
+Actualizar la página `/politica-de-privacidad/` (colección `legal`) para reflejar:
 
 - Que se usa Web3Forms para procesar el formulario.
 - Que se consulta Google Calendar API para mostrar disponibilidad (sin enviar datos del cliente).
@@ -373,7 +336,7 @@ Actualizar la página `/legal/privacidad/` (colección `legal`) para reflejar:
 - **Cliente intenta reservar en el pasado:** el calendario no muestra días pasados como activos. Si por algún motivo se manipula el DOM, el `availability.ts` filtra `startISO <= now` antes de devolver slots.
 - **Cliente cierra el dialog a mitad:** estado se pierde (no persistente). Al reabrir, vuelve al paso 1.
 - **Cliente envía dos veces seguidas:** rate-limit `sessionStorage` bloquea con mensaje "Solicitud ya enviada, espera unos segundos".
-- **Slot ocupado entre el cargar y el enviar:** la siguiente refetch del calendario lo muestra ocupado. Si dos clientes envían la misma hora dentro del TTL caché, ambos reciben éxito y Miguel resuelve por WhatsApp con uno de ellos. Caso aceptado.
+- **Slot ocupado entre el cargar y el enviar:** se vuelve a consultar el calendario justo antes de enviar; si ya no está libre, no se envía y se ofrece elegir otra hora. Si Miguel aún no lo ha apuntado, llegan las dos solicitudes y decide él.
 - **Cambio de zona horaria del navegador:** los horarios se muestran y envían en `Europe/Madrid` independientemente de la zona del navegador, pero internamente se manejan con ISO con offset explícito para evitar ambigüedad.
 
 ---
