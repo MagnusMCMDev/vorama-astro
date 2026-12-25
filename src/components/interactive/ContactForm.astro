@@ -645,6 +645,8 @@ if (!accessKey) {
 </style>
 
 <script>
+  import { isValidEmail } from '~/lib/booking/validation.ts';
+
   const W3F_URL = 'https://api.web3forms.com/submit';
 
   document.querySelectorAll<HTMLFormElement>('form.contact-form').forEach((form) => {
@@ -725,8 +727,8 @@ if (!accessKey) {
         showError('Por favor, introduce tus apellidos.');
         return;
       }
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showError('Por favor, introduce un correo electrónico válido.');
+      if (!isValidEmail(email)) {
+        showError('Por favor, introduce un correo electrónico válido, sin tildes ni espacios.');
         return;
       }
       if (isRegala && !masaje) {
@@ -763,6 +765,7 @@ if (!accessKey) {
       try {
         const res = await fetch(W3F_URL, {
           method: 'POST',
+          signal: AbortSignal.timeout(20_000), // sin esto, «Enviando…» podía quedarse para siempre
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
             access_key: accessKey,
