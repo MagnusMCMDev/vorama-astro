@@ -24,7 +24,7 @@ const faqsRegala = pick('regala');
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: allFaqs.map((f) => ({
+  mainEntity: allFaqs.filter((f) => !f.data.pending).map((f) => ({
     '@type': 'Question',
     name: f.data.question,
     acceptedAnswer: {

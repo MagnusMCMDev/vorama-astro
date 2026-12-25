@@ -36,6 +36,8 @@ const faqsCollection = defineCollection({
     answer: z.string(),
     order: z.number().int().positive(),
     group: z.enum(['californiano', 'pareja', 'cuatro-manos', 'regala']),
+    /** Pregunta sin respuesta redactada: se ve en la página, pero no se publica en el JSON-LD. */
+    pending: z.boolean().default(false),
   }),
 });
 
