@@ -1,12 +1,16 @@
 /**
- * Envío de solicitud de reserva a Web3Forms.
- * C2: stub que simula un envío exitoso tras 800 ms.
- * C3: se reemplaza por el POST real a api.web3forms.com.
+ * Envío de solicitud de reserva a Web3Forms (POST a api.web3forms.com).
  */
 
 import type { BookingRequest, Service } from './types.ts';
-import { BookingRequestSchema } from './schemas.ts';
+import { assertValidRequest } from './validation.ts';
 import { WEB3FORMS_URL, WEB3FORMS_KEY } from './config.ts';
+
+/**
+ * Margen amplio a propósito: si se corta antes de que Web3Forms responda, el cliente ve un error
+ * aunque la solicitud haya llegado, y la envía otra vez.
+ */
+const SUBMIT_TIMEOUT_MS = 20_000;
 
 // ── Rate-limit simple en sessionStorage ──────────────────────────────────────
 
@@ -76,11 +80,8 @@ export async function submitBooking(
   request: BookingRequest,
   service: Service,
 ): Promise<{ ok: true }> {
-  // Validación Zod
-  BookingRequestSchema.parse(request);
-
-  // Honeypot
-  if (request.hp_website !== '') throw new Error('BOT');
+  // Honeypot y datos del cliente
+  assertValidRequest(request);
 
   // Rate-limit
   checkRateLimit();
@@ -104,7 +105,7 @@ export async function submitBooking(
   };
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8_000);
+  const timer = setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
 
   try {
     const res = await fetch(WEB3FORMS_URL, {

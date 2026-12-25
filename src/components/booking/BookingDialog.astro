@@ -130,6 +130,8 @@ import Dialog from '~/components/interactive/Dialog.astro';
   transition: background-color var(--vrm-transition-fast), color var(--vrm-transition-fast);
   &:hover, &:focus-visible { background: var(--vrm-color-bg-subtle); color: var(--vrm-color-text); }
   &:focus-visible { outline: 2px solid var(--vrm-color-primary); outline-offset: 2px; }
+  /* Fuera del plazo reservable: sigue enfocable (el foco no se pierde al llegar al último mes). */
+  &[aria-disabled="true"] { opacity: 0.35; cursor: not-allowed; }
 }
 
 /* ── Grid del calendario ─────────────────────────────────────────────────── */

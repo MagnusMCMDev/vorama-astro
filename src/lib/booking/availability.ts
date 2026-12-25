@@ -1,8 +1,6 @@
 /**
  * Generación de slots de disponibilidad.
- * Lee las reglas semanales del JSON en repo y filtra con freebusy.
- * C2: freebusy devuelve vacío (todos los slots de regla están libres).
- * C3: se conecta gcal.ts para freebusy real.
+ * Lee las reglas semanales del JSON en repo y filtra con el freebusy que devuelve gcal.ts.
  */
 
 import type { ServiceId, Slot, TimeRange } from './types.ts';
@@ -87,7 +85,7 @@ export interface MonthAvailability {
  * @param durationMin - Duración en minutos
  * @param year - Año (ej: 2026)
  * @param month0 - Mes 0-indexado (0 = enero, 11 = diciembre)
- * @param busy - Franjas ocupadas (de GCal). En C2 se pasa [].
+ * @param busy - Franjas ocupadas (de GCal).
  * @param now - Epoch ms del "ahora" (inyectable en tests; default Date.now())
  */
 export function getMonthAvailability(

@@ -63,9 +63,14 @@ function writeCache(year: number, month0: number, busy: BusyInterval[]): void {
  *
  * @param year   Año (ej. 2026)
  * @param month0 Mes 0-indexado (0 = enero … 11 = diciembre)
+ * @param opts.fresh Ignora la caché (para comprobar el hueco justo antes de enviar)
  * @throws Error con código 'GCAL_DOWN' | 'OFFLINE' si no se puede obtener la info
  */
-export async function fetchBusy(year: number, month0: number): Promise<BusyInterval[]> {
+export async function fetchBusy(
+  year: number,
+  month0: number,
+  opts: { fresh?: boolean } = {},
+): Promise<BusyInterval[]> {
   // En dev: la API key rechaza peticiones sin referrer de producción → mock vacío
   if (import.meta.env.DEV) {
     console.info('[gcal] DEV mode — freebusy mock vacío (todos los slots libres)');
@@ -73,7 +78,7 @@ export async function fetchBusy(year: number, month0: number): Promise<BusyInter
   }
 
   // 1. Caché
-  const cached = readCache(year, month0);
+  const cached = opts.fresh ? null : readCache(year, month0);
   if (cached) return cached;
 
   // 2. Rango del mes completo en UTC — suficiente para filtrar slots con offset Madrid
@@ -107,7 +112,7 @@ export async function fetchBusy(year: number, month0: number): Promise<BusyInter
     const calData = json.calendars?.[GCAL_CALENDAR_ID];
 
     if (!calData) {
-      console.error('[gcal] Calendar ID not found in response', GCAL_CALENDAR_ID);
+      console.error('[gcal] Calendar ID not found in response');
       throw new Error('GCAL_DOWN');
     }
 

@@ -22,10 +22,6 @@ function optionalEnvInt(key: string, defaultValue: number): number {
   return isNaN(parsed) ? defaultValue : parsed;
 }
 
-function optionalEnvStr(key: string, defaultValue: string): string {
-  return (import.meta.env[key] as string | undefined) ?? defaultValue;
-}
-
 // ── Claves de API (obligatorias) ──────────────────────────────────────────────
 
 export const GCAL_API_KEY      = requireEnv('PUBLIC_GCAL_API_KEY');
@@ -45,10 +41,6 @@ export const MAX_DAYS_AHEAD     = optionalEnvInt('PUBLIC_BOOKING_MAX_DAYS_AHEAD'
 
 /** Paso entre slots candidatos (minutos). */
 export const SLOT_STEP_MIN      = optionalEnvInt('PUBLIC_BOOKING_SLOT_STEP_MIN', 15);
-
-/** Zona horaria usada para mostrar fechas/horas al usuario. */
-export const TIMEZONE           = optionalEnvStr('PUBLIC_BOOKING_TIMEZONE', 'Europe/Madrid');
-
 
 // ── URLs externas ─────────────────────────────────────────────────────────────
 
