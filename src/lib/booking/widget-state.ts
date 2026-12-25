@@ -4,17 +4,19 @@
  * Se monta sobre un elemento contenedor inyectado por BookingDialog.astro.
  */
 
-import type { ServiceId, ServiceType, BookingStep, Slot, MountOptions } from './types.ts';
+import type { ServiceId, ServiceType, Service, BookingStep, Slot, MountOptions } from './types.ts';
 import type { FormState } from './widget-render.ts';
 import {
   renderServiceHub, renderDurationPicker,
   renderCalendar, renderSlots, renderForm,
-  renderSummary, renderSuccess, renderError, renderEmptyMonth,
+  renderSummary, renderSuccess, renderError, renderEmptyMonth, renderAgendaClosed,
   getService,
 } from './widget-render.ts';
 import { getMonthAvailability, type MonthAvailability } from './availability.ts';
 import { fetchBusy } from './gcal.ts';
 import { submitBooking } from './submit.ts';
+import { validateCustomer } from './validation.ts';
+import { MAX_DAYS_AHEAD } from './config.ts';
 import { SITE_CONFIG } from '../../config/site.ts';
 
 // ── Estado ────────────────────────────────────────────────────────────────────
@@ -33,40 +35,20 @@ interface WidgetState {
   month0: number;
   availability: MonthAvailability | null;
   isLoadingCal: boolean;
+  /** No hay ningún hueco en todo el plazo reservable. */
+  agendaClosed: boolean;
   selectedDate: string | null;
   slotsForDate: Slot[];
   selectedSlot: Slot | null;
   form: FormState;
+  /** Valor del campo trampa al enviar el formulario (en el resumen ya no está en el DOM). */
+  honeypot: string;
   isSubmitting: boolean;
   errorCode: string | null;
 }
 
 function emptyForm(): FormState {
   return { name: '', email: '', phone: '', notes: '', health: '', healthNotes: '', healthConsent: false, errors: {}, consent: false };
-}
-
-// ── Validación de formulario ──────────────────────────────────────────────────
-
-function validateForm(form: FormState): boolean {
-  const errors: FormState['errors'] = {};
-  if (!form.name.trim() || form.name.trim().length < 2)
-    errors.name = 'Indica tu nombre (mínimo 2 caracteres)';
-  if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
-    errors.email = 'Indica un email válido';
-  if (!form.phone.trim() || form.phone.replace(/\D/g,'').length < 7)
-    errors.phone = 'Indica un número de teléfono válido';
-  if (form.health !== 'no' && form.health !== 'yes')
-    errors.health = 'Indica si tienes alguna lesión o problema de salud';
-  if (form.health === 'yes') {
-    if (!form.healthNotes.trim())
-      errors.healthNotes = 'Cuéntame brevemente qué te ocurre';
-    if (!form.healthConsent)
-      errors.healthConsent = 'Necesito tu consentimiento para tratar estos datos de salud';
-  }
-  if (!form.consent)
-    errors.consent = 'Debes aceptar la política de privacidad';
-  form.errors = errors;
-  return Object.keys(errors).length === 0;
 }
 
 // ── Foco estable entre renders ────────────────────────────────────────────────
@@ -111,13 +93,25 @@ export function mountWidget(container: HTMLElement, options: MountOptions): void
     month0: now.getMonth(),
     availability: null,
     isLoadingCal: false,
+    agendaClosed: false,
     selectedDate: null,
     slotsForDate: [],
     selectedSlot: null,
     form: emptyForm(),
+    honeypot: '',
     isSubmitting: false,
     errorCode: null,
   };
+
+  // Meses reservables, como índice absoluto (año*12 + mes): del actual al último con días dentro del plazo.
+  const monthIndex = (d: Date) => d.getFullYear() * 12 + d.getMonth();
+  const firstMonth = monthIndex(now);
+  const lastMonth = monthIndex(new Date(now.getTime() + MAX_DAYS_AHEAD * 24 * 60 * 60 * 1000));
+  const shownMonth = () => state.year * 12 + state.month0;
+  function showMonth(index: number) {
+    state.year = Math.floor(index / 12);
+    state.month0 = index % 12;
+  }
 
   // Token monótono: cada carga de disponibilidad incrementa el contador.
   // Una respuesta cuyo token ya no es el último se descarta (el usuario
@@ -149,6 +143,8 @@ export function mountWidget(container: HTMLElement, options: MountOptions): void
         selectedDate: state.selectedDate,
         availability: state.availability,
         isLoading: state.isLoadingCal,
+        canPrev: shownMonth() > firstMonth,
+        canNext: shownMonth() < lastMonth,
       });
       // En modo hub: botón "← Cambiar duración" encima del calendario
       if (!isDirect) {
@@ -157,7 +153,9 @@ export function mountWidget(container: HTMLElement, options: MountOptions): void
         </div>` + html;
       }
       if (!state.isLoadingCal && state.availability && state.availability.days.size === 0) {
-        html += renderEmptyMonth(state.year, state.month0, SITE_CONFIG.email);
+        html += state.agendaClosed
+          ? renderAgendaClosed(MAX_DAYS_AHEAD, SITE_CONFIG.email)
+          : renderEmptyMonth(state.year, state.month0, SITE_CONFIG.email);
       }
       if (state.selectedDate && state.slotsForDate.length) {
         html += `<div class="bw-slots-section">${renderSlots(state.slotsForDate, state.selectedSlot)}</div>`;
@@ -186,19 +184,46 @@ export function mountWidget(container: HTMLElement, options: MountOptions): void
     setTimeout(() => { liveEl.textContent = msg; }, 50);
   }
 
-  async function loadAvailability() {
+  async function getAvailability(index: number, fresh = false): Promise<MonthAvailability> {
+    const year = Math.floor(index / 12);
+    const month0 = index % 12;
+    const busy = await fetchBusy(year, month0, { fresh });
+    return getMonthAvailability(state.serviceId!, state.durationMin!, year, month0, busy);
+  }
+
+  /**
+   * Carga la disponibilidad del mes mostrado. Con `findFirst` (al abrir o al reintentar) salta al
+   * primer mes con huecos, para que el cliente no tenga que buscarlo pasando meses vacíos.
+   */
+  async function loadAvailability({ findFirst = false } = {}) {
     if (!state.serviceId || !state.durationMin) return;
     const token = ++loadToken;
-    const reqYear = state.year;
-    const reqMonth0 = state.month0;
+    let index = shownMonth();
+    if (findFirst) state.agendaClosed = false;
     state.isLoadingCal = true;
     state.availability = null;
     render();
 
     try {
-      const busy = await fetchBusy(reqYear, reqMonth0);
+      let avail = await getAvailability(index);
       if (token !== loadToken) return; // respuesta obsoleta → descartar
-      const avail = getMonthAvailability(state.serviceId, state.durationMin, reqYear, reqMonth0, busy);
+      if (findFirst) {
+        const requested = { index, avail };
+        for (let i = firstMonth; avail.days.size === 0 && i <= lastMonth; i++) {
+          if (i === requested.index) continue;
+          index = i;
+          avail = await getAvailability(i);
+          if (token !== loadToken) return;
+        }
+        if (avail.days.size === 0) {
+          state.agendaClosed = true;
+          ({ index, avail } = requested);
+        } else if (index !== requested.index) {
+          showMonth(index);
+          const label = new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric' }).format(new Date(state.year, state.month0, 1));
+          announce(`Primer mes con horarios disponibles: ${label}`);
+        }
+      }
       state.availability = avail;
       state.isLoadingCal = false;
       if (state.selectedDate && !avail.days.has(state.selectedDate)) {
@@ -216,6 +241,20 @@ export function mountWidget(container: HTMLElement, options: MountOptions): void
     }
 
     render();
+  }
+
+  /**
+   * Vuelve a mirar el calendario justo antes de enviar. Si no se puede comprobar, se envía igual:
+   * Miguel confirma cada cita a mano y es peor perder la solicitud.
+   */
+  async function isSlotStillFree(slot: Slot): Promise<boolean> {
+    const [year, month] = slot.startISO.split('-').map(Number);
+    try {
+      const { days } = await getAvailability(year! * 12 + month! - 1, true);
+      return days.get(slot.startISO.slice(0, 10))?.some((s) => s.startISO === slot.startISO) ?? false;
+    } catch {
+      return true;
+    }
   }
 
   function goToStep(step: BookingStep, announceMsg = '') {
@@ -248,33 +287,22 @@ export function mountWidget(container: HTMLElement, options: MountOptions): void
         state.slotsForDate = [];
         state.selectedSlot = null;
         goToStep('calendar', `${svc.durationMin} minutos seleccionados. Elige una fecha.`);
-        loadAvailability();
+        loadAvailability({ findFirst: true });
       });
     });
 
     // ── Navegación de calendario ──────────────────────────────────────────────
-    container.querySelector('[data-cal-prev]')?.addEventListener('click', () => {
-      let m = state.month0 - 1;
-      let y = state.year;
-      if (m < 0) { m = 11; y--; }
-      state.month0 = m;
-      state.year = y;
+    const moveMonth = (delta: 1 | -1) => {
+      const target = shownMonth() + delta;
+      if (target < firstMonth || target > lastMonth) return; // fuera del plazo reservable
+      showMonth(target);
       state.selectedDate = null;
       state.slotsForDate = [];
       state.selectedSlot = null;
       loadAvailability();
-    });
-    container.querySelector('[data-cal-next]')?.addEventListener('click', () => {
-      let m = state.month0 + 1;
-      let y = state.year;
-      if (m > 11) { m = 0; y++; }
-      state.month0 = m;
-      state.year = y;
-      state.selectedDate = null;
-      state.slotsForDate = [];
-      state.selectedSlot = null;
-      loadAvailability();
-    });
+    };
+    container.querySelector('[data-cal-prev]')?.addEventListener('click', () => moveMonth(-1));
+    container.querySelector('[data-cal-next]')?.addEventListener('click', () => moveMonth(1));
 
     // ── Selección de día ──────────────────────────────────────────────────────
     container.querySelectorAll<HTMLButtonElement>('.bw-cal__btn').forEach((btn) => {
@@ -389,7 +417,9 @@ export function mountWidget(container: HTMLElement, options: MountOptions): void
         state.form.health = health === 'yes' || health === 'no' ? health : '';
         state.form.healthConsent = (form.querySelector<HTMLInputElement>('[name="healthConsent"]'))?.checked ?? false;
         state.form.consent = (form.querySelector<HTMLInputElement>('[name="consentRgpd"]'))?.checked ?? false;
-        if (validateForm(state.form)) goToStep('summary', 'Resumen de tu reserva');
+        state.honeypot = form.querySelector<HTMLInputElement>('[name="botcheck"]')?.value ?? '';
+        state.form.errors = validateCustomer(state.form);
+        if (Object.keys(state.form.errors).length === 0) goToStep('summary', 'Resumen de tu reserva');
         else {
           render();
           contentEl.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
@@ -418,27 +448,33 @@ export function mountWidget(container: HTMLElement, options: MountOptions): void
       state.isSubmitting = true;
       render();
       try {
-        const hp = (container.querySelector<HTMLInputElement>('[name="botcheck"]'))?.value ?? '';
+        if (!(await isSlotStillFree(state.selectedSlot))) throw new Error('INVALID_SLOT');
         await submitBooking({
           serviceId: state.serviceId,
           startISO: state.selectedSlot.startISO,
           customer: {
-            name: state.form.name,
-            email: state.form.email,
-            phone: state.form.phone,
-            notes: state.form.notes || undefined,
+            name: state.form.name.trim(),
+            email: state.form.email.trim(),
+            phone: state.form.phone.trim(),
+            notes: state.form.notes.trim() || undefined,
             health: state.form.health === 'yes' ? 'yes' : 'no',
-            healthNotes: state.form.health === 'yes' ? state.form.healthNotes : undefined,
+            healthNotes: state.form.health === 'yes' ? state.form.healthNotes.trim() : undefined,
             healthConsent: state.form.health === 'yes' ? state.form.healthConsent : undefined,
             consentRgpd: true,
           },
-          hp_website: hp,
-        }, svc as any);
+          hp_website: state.honeypot,
+        }, svc as Service);
         goToStep('success', '¡Solicitud enviada correctamente!');
       } catch (err: unknown) {
         const code = err instanceof Error ? err.message : 'SUBMIT_FAILED';
         state.errorCode = code;
         state.isSubmitting = false;
+        if (code === 'INVALID_SLOT') {
+          // El hueco ya no sirve: «Elegir otra hora» vuelve al calendario con los datos del cliente intactos.
+          state.selectedSlot = null;
+          state.slotsForDate = [];
+          state.selectedDate = null;
+        }
         goToStep('error', 'Ha ocurrido un error');
       }
     });
@@ -449,9 +485,9 @@ export function mountWidget(container: HTMLElement, options: MountOptions): void
       if (state.selectedSlot) {
         goToStep('summary', 'Reintentar');
       } else {
-        // El error vino de cargar la disponibilidad: hay que volver a pedirla.
+        // Falló la disponibilidad o el hueco se ocupó: hay que volver a pedirla.
         goToStep('calendar', 'Cargando de nuevo la disponibilidad');
-        loadAvailability();
+        loadAvailability({ findFirst: true });
       }
     });
   }
@@ -459,7 +495,7 @@ export function mountWidget(container: HTMLElement, options: MountOptions): void
   // Arranque
   if (isDirect) {
     // Modo directo: ya tenemos servicio y duración, ir al calendario
-    loadAvailability();
+    loadAvailability({ findFirst: true });
   } else {
     // Modo hub: mostrar selector de duración
     render();

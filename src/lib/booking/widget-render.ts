@@ -8,6 +8,7 @@ import type { ServiceType } from './types.ts';
 import type { MonthAvailability } from './availability.ts';
 import { formatSlot } from './availability.ts';
 import type { Slot } from './types.ts';
+import { MAX_LENGTH, type CustomerErrors } from './validation.ts';
 import servicesData from '../../content/booking/services.json';
 
 // ── Catálogo ─────────────────────────────────────────────────────────────────
@@ -122,6 +123,9 @@ export interface CalendarRenderState {
   selectedDate: string | null;
   availability: MonthAvailability | null;
   isLoading: boolean;
+  /** Hay meses reservables antes / después del mostrado. */
+  canPrev: boolean;
+  canNext: boolean;
 }
 
 export function renderCalendar(s: CalendarRenderState): string {
@@ -193,11 +197,11 @@ export function renderCalendar(s: CalendarRenderState): string {
     <div class="bw-svc-label">${esc(svcLabel)}</div>
     <div class="bw-cal${loadingClass}" role="group" aria-label="Selecciona una fecha">
       <div class="bw-cal__nav">
-        <button type="button" class="bw-cal__nav-btn" data-cal-prev aria-label="Mes anterior">
+        <button type="button" class="bw-cal__nav-btn" data-cal-prev aria-label="Mes anterior" aria-disabled="${!s.canPrev}">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
         <span class="bw-cal__month" aria-live="polite" aria-atomic="true">${monthLabel}</span>
-        <button type="button" class="bw-cal__nav-btn" data-cal-next aria-label="Mes siguiente">
+        <button type="button" class="bw-cal__nav-btn" data-cal-next aria-label="Mes siguiente" aria-disabled="${!s.canNext}">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
       </div>
@@ -241,13 +245,22 @@ export function renderEmptyMonth(year: number, month0: number, email: string): s
     </div>`;
 }
 
+/** Aviso cuando no queda ningún hueco en todo el plazo reservable (agenda cerrada o completa). */
+export function renderAgendaClosed(maxDays: number, email: string): string {
+  return `
+    <div class="bw-empty bw-empty--closed" role="status">
+      <p>Ahora mismo no hay horarios libres para reservar online en los próximos ${maxDays} días.</p>
+      <p>Si quieres, escríbenos a <a href="${mailtoHref(email)}" class="bw-link">${esc(email)}</a>.</p>
+    </div>`;
+}
+
 // ── Paso 3: BookingForm ───────────────────────────────────────────────────────
 
 export interface FormState {
   name: string; email: string; phone: string; notes: string;
   /** '' = todavía sin responder. */
   health: '' | 'no' | 'yes'; healthNotes: string; healthConsent: boolean;
-  errors: Partial<Record<'name'|'email'|'phone'|'notes'|'health'|'healthNotes'|'healthConsent'|'consent', string>>;
+  errors: CustomerErrors;
   consent: boolean;
 }
 
@@ -269,7 +282,7 @@ export function renderForm(slot: Slot, form: FormState): string {
       <div class="bw-field">
         <label class="bw-field__label" for="bw-name">Nombre <span aria-hidden="true">*</span></label>
         <input class="bw-field__input${form.errors.name ? ' bw-field__input--error' : ''}" type="text"
-          id="bw-name" name="name" autocomplete="name" required
+          id="bw-name" name="name" autocomplete="name" maxlength="${MAX_LENGTH.name}" required
           value="${esc(form.name)}"
           aria-required="true" aria-invalid="${form.errors.name ? 'true' : 'false'}" aria-describedby="${form.errors.name ? 'err-name' : ''}">
         ${e('name')}
@@ -285,7 +298,7 @@ export function renderForm(slot: Slot, form: FormState): string {
       <div class="bw-field">
         <label class="bw-field__label" for="bw-phone">Teléfono <span aria-hidden="true">*</span></label>
         <input class="bw-field__input${form.errors.phone ? ' bw-field__input--error' : ''}" type="tel"
-          id="bw-phone" name="phone" autocomplete="tel" required
+          id="bw-phone" name="phone" autocomplete="tel" maxlength="${MAX_LENGTH.phone}" required
           value="${esc(form.phone)}"
           aria-required="true" aria-invalid="${form.errors.phone ? 'true' : 'false'}" aria-describedby="${form.errors.phone ? 'err-phone' : ''}">
         ${e('phone')}
@@ -301,7 +314,7 @@ export function renderForm(slot: Slot, form: FormState): string {
         <div class="bw-health__details" data-health-details ${form.health === 'yes' ? '' : 'hidden'}>
           <label class="bw-field__label" for="bw-health-notes">Cuéntame brevemente qué te ocurre <span aria-hidden="true">*</span></label>
           <textarea class="bw-field__input bw-field__textarea${form.errors.healthNotes ? ' bw-field__input--error' : ''}" id="bw-health-notes" name="healthNotes"
-            rows="3" maxlength="500"
+            rows="3" maxlength="${MAX_LENGTH.healthNotes}"
             aria-invalid="${form.errors.healthNotes ? 'true' : 'false'}" aria-describedby="${form.errors.healthNotes ? 'err-healthNotes' : ''}">${esc(form.healthNotes)}</textarea>
           ${e('healthNotes')}
           <label class="bw-field__check-label">
@@ -317,7 +330,7 @@ export function renderForm(slot: Slot, form: FormState): string {
       <div class="bw-field">
         <label class="bw-field__label" for="bw-notes">Si procede, indique algún detalle para preparar la sesión <span class="bw-field__optional">(opcional)</span></label>
         <textarea class="bw-field__input bw-field__textarea" id="bw-notes" name="notes"
-          rows="3" maxlength="500"
+          rows="3" maxlength="${MAX_LENGTH.notes}"
           placeholder="Ej: zona en la que centrarse, preferencia de presión…"
           aria-describedby="${form.errors.notes ? 'err-notes' : ''}">${esc(form.notes)}</textarea>
         ${e('notes')}
@@ -387,7 +400,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   GCAL_DOWN:    'No hemos podido comprobar la disponibilidad. Inténtalo de nuevo o escríbenos por email.',
   SUBMIT_FAILED:'No hemos podido enviar tu solicitud. Inténtalo de nuevo o escríbenos por email.',
   OFFLINE:      'Parece que no hay conexión a internet. Comprueba tu red o escríbenos por email.',
-  INVALID_SLOT: 'Ese horario ya no está disponible. Por favor, elige otra hora.',
+  INVALID_SLOT: 'Ese horario se acaba de ocupar o ya no se puede reservar. Elige otra hora: tus datos siguen guardados.',
   RATE_LIMIT:   'Solicitud ya enviada, espera un momento antes de intentarlo de nuevo.',
 };
 
@@ -399,7 +412,7 @@ export function renderError(code: string, email: string): string {
       <h3 class="bw-end__title">Algo ha ido mal</h3>
       <p class="bw-end__text">${esc(msg)}</p>
       <div class="bw-form__actions bw-form__actions--center">
-        <button type="button" class="bw-btn bw-btn--ghost" data-bw-retry>Reintentar</button>
+        <button type="button" class="bw-btn bw-btn--ghost" data-bw-retry>${code === 'INVALID_SLOT' ? 'Elegir otra hora' : 'Reintentar'}</button>
         <a href="${mailtoHref(email)}" class="bw-btn bw-btn--primary">Escribir un email</a>
       </div>
     </div>`;

@@ -1,7 +1,6 @@
 /**
  * Tipos de dominio del módulo de reservas.
- * Solo tipos, sin lógica. Importados desde schemas.ts (inferidos de Zod)
- * y desde los componentes booking.
+ * Solo tipos, sin lógica. Las reglas de validación están en validation.ts.
  */
 
 // ── Servicio ──────────────────────────────────────────────────────────────────
@@ -107,4 +106,7 @@ export type BookingErrorCode =
   | 'GCAL_DOWN'     // Google Calendar no responde o da error
   | 'SUBMIT_FAILED' // Web3Forms no responde o da error
   | 'OFFLINE'       // Sin conexión a internet
-  | 'INVALID_SLOT'; // El slot ya no está disponible al enviar
+  | 'INVALID_SLOT'  // El slot ya no está disponible al enviar
+  | 'INVALID_REQUEST' // Datos incompletos o incorrectos (el formulario debería haberlo impedido)
+  | 'RATE_LIMIT'    // Otra solicitud enviada hace menos de 1 minuto
+  | 'BOT';          // Honeypot relleno
