@@ -1,7 +1,7 @@
 # Convenciones — Voramà Astro
 
 > Naming, estructura y reglas de código.
-> Última revisión: 2026-05-08.
+> Última revisión: 2026-12-25.
 
 ## 1. Idioma
 
@@ -14,12 +14,12 @@
 
 | Tipo | Convención | Ejemplo |
 |---|---|---|
-| Componente Astro | `PascalCase.astro` | `HeroBanner.astro`, `LegalDialog.astro` |
+| Componente Astro | `PascalCase.astro` | `HeroBanner.astro`, `ContactForm.astro` |
 | Layout | `PascalCase.astro` | `BaseLayout.astro` |
-| Página | `kebab-case.astro` (= URL) | `masaje-californiano-relajante.astro` |
+| Página | `kebab-case/index.astro` (= URL) | `masaje-californiano-relajante/index.astro` |
 | Markdown contenido | `kebab-case.md` | `relajante.md`, `privacidad.md` |
-| TypeScript util | `camelCase.ts` | `seo.ts`, `formatDate.ts` |
-| Tipo / interface | `PascalCase.ts` o inline | `types/Service.ts` |
+| Módulo TypeScript | `kebab-case.ts` | `widget-state.ts`, `availability.ts` |
+| Test | `<módulo>.test.ts`, junto al módulo | `availability.test.ts` |
 | Config | `camelCase.ts` o `kebab-case.json` | `site.ts`, `astro.config.mjs` |
 | CSS file | `kebab-case.css` | `theme.css`, `globals.css` |
 | Imagen | `kebab-case.{webp,jpg,svg}` | `relajante-hero.webp` |
@@ -171,7 +171,7 @@ const { title, image, imageAlt, variant = 'cover' } = Astro.props;
 
 ## 7. Imports
 
-**Alias** `~/` apunta a `src/` (configurado en `tsconfig.json` y `astro.config.mjs`).
+**Alias** `~/` apunta a `src/` (configurado en `tsconfig.json`).
 
 ```ts
 // Bien
@@ -191,7 +191,7 @@ import Hero from '../../components/sections/HeroBanner.astro';
 
 ## 8. Frontmatter de Markdown
 
-Schema validado por Zod (`src/content/config.ts`). Ejemplo `services/relajante.md`:
+Schema validado por Zod (`src/content.config.ts`). Ejemplo `services/relajante.md`:
 
 ```markdown
 ---
@@ -233,13 +233,13 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 <BaseLayout
   title="Masaje Californiano Relajante"
   description="Sesión individual de 75 min de relajación profunda en Barcelona. Reserva online."
-  jsonLd={[serviceSchema]}
+  jsonLd={serviceSchema}
 >
   <!-- contenido -->
 </BaseLayout>
 ```
 
-`canonical` y `ogImage` se autocompletan si no se pasan (canonical = URL actual, ogImage = `/og-default.webp`).
+`canonical` y `ogImage` se autocompletan si no se pasan (canonical = URL actual, ogImage = JPEG de 1200×630 generado en build desde `src/assets/images/pages/og-default.webp`).
 
 ## 10. Comentarios
 
@@ -267,17 +267,14 @@ Añadir HeroBanner con variantes cover y split
 - Props: title, image, imageAlt, variant
 - Variant cover: imagen full-bleed, texto sobre overlay
 - Variant split: 50/50 imagen + texto
-
-Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>
 ```
+
+Los commits hechos con un asistente de IA llevan la línea `Co-Authored-By` del modelo que los hizo.
 
 Una unidad de cambio por commit. Si tocas dos componentes no relacionados, son dos commits.
 
-## 12. Convenciones específicas para IA assistants
+## 12. Criterios de diseño
 
-Para que el contexto sea pequeño y manejable:
-
-- **Archivos cortos**: ≤ 200 líneas un componente típico. Si supera, replantear si es 1 o 2 componentes.
 - **Componentes desacoplados**: cada uno entendible en aislamiento. Imports explícitos.
 - **Mínima duplicación**: si dos componentes hacen casi lo mismo, props o variantes; no dos archivos.
 - **Convenciones estrictas**: cuando hay dos formas de hacer algo, hay UNA en este proyecto. Documentada aquí.

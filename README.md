@@ -12,7 +12,7 @@ solicitud por email con Web3Forms — sin backend).
 ## Puesta en marcha
 
 ```sh
-npm install
+npm ci
 cp .env.example .env   # rellena las claves (ver más abajo)
 npm run dev            # http://localhost:4321/
 ```
@@ -30,9 +30,9 @@ producción.
 | `npm test`          | Tests (Vitest)                          |
 | `npm run build`     | Build de producción a `./dist/`         |
 | `npm run preview`   | Previsualiza el build                   |
+| `npm run health`    | Comprueba vorama.es y la agenda (solo lee) |
 
-> Si `npm run check` o `npm test` no existen aún en `package.json`, usa
-> `npx astro check` y revisa si la suite de tests ya está instalada.
+En un ordenador nuevo usa `npm ci`, no `npm install`: así no cambia `package-lock.json`.
 
 ## Variables de entorno
 
@@ -56,10 +56,12 @@ inyectan en el step Build de `.github/workflows/deploy.yml`.
 - `docs/conventions.md` — naming, estructura de componentes, reglas de código.
 - `docs/project-rules.md` — qué se permite y qué no.
 - `docs/component-inventory.md` — inventario de componentes.
-- `docs/migration-roadmap.md` — fases del proyecto.
+- `docs/migration-roadmap.md` — plan de construcción (histórico).
+- `plans/README.md` — cambios por rondas, decisiones del titular y pendientes.
 - `docs/booking/` — especificación del sistema de reservas (arquitectura, spec, setup de Google Calendar y Web3Forms).
 
 ## Despliegue
 
 Push a `main` → GitHub Actions (`.github/workflows/deploy.yml`) hace
-`astro check` + build + deploy a GitHub Pages.
+check + tests + build + deploy a GitHub Pages. Después de cada despliegue, y una vez al día,
+`health.yml` comprueba que la web y la agenda responden; si no, GitHub avisa por email.

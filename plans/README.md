@@ -1,5 +1,37 @@
 # Implementation Plans — Voramà Astro
 
+## Ronda 2026-12 (rama `mejora/auditoria-2026-12`, sin planes numerados)
+
+Auditoría completa con prueba antes/después del mismo recorrido de reserva. Base: `bf07abc`.
+
+| Caso | Antes | Después |
+|---|---|---|
+| Email con tilde (`josé@…`) | se aceptaba y fallaba al enviar, sin decir por qué | aviso en el campo |
+| Teléfono con nota (`+34 … (tardes)`) | fallaba al enviar | se envía |
+| Campo trampa (honeypot) relleno | se enviaba | se bloquea |
+| Hueco ocupado mientras se rellena | se enviaba | avisa y deja elegir otra hora |
+| JavaScript (gzip) | 38,4 KB | 15,1 KB |
+| `npm audit` | 7 vulnerabilidades | 0 |
+| FAQs sin respuesta en los datos para Google | 12 | 0 |
+| Tests | 31 | 60 |
+
+También: el calendario salta al primer mes con huecos y dice claramente cuándo no hay ninguno; aviso diario si falla
+producción (`health.yml`); test de precios y horario coherentes; documentación reescrita.
+
+**Corrige una conclusión anterior**: el honeypot del widget **no** era correcto (abajo se dio por bueno). Se leía en el
+resumen, cuando el formulario ya no estaba en la página.
+
+**Pendiente del titular**
+
+- Respuestas de las 12 FAQs con `"pending": true` (al responder una, quitar la marca).
+- Agenda de Google ocupada de forma continua hasta, al menos, finales de abril de 2027.
+- Decidir si se borran `HeroBanner`, `PriceCard` y `src/content/services/`, que ninguna página usa.
+
+**Siguiente por impacto**: analítica sin cookies (sin ella no se sabe cuántas visitas acaban en solicitud); reseñas
+desde Google; unificar los precios escritos en las páginas con `services.json`.
+
+---
+
 Dos rondas de la skill `improve`:
 
 - **001-009** — ronda del 2026-06-13 (commit `8675271`), *deep*. **Todos ejecutados, mergeados y en
@@ -133,7 +165,7 @@ De la ronda 2026-09:
 - **Compatibilidad con Safari antiguo**: el CSS ya exige Safari ≥ 16.5 (anidamiento nativo) desde antes de esta
   ronda; Astro 7 añade la sintaxis de rango en media queries (≥ 16.4), sin subir ese mínimo. Solo se actuaría
   (`vite.build.cssTarget`) si la analítica mostrara tráfico relevante de iOS 15.
-- **Honeypot del widget de reservas y rate-limit de 60 s**: correctos. (El del *ContactForm* se arregla en el 013;
+- **Rate-limit de 60 s**: correcto. (El honeypot del widget **no** lo era: arreglado en la ronda 2026-12.) (El del *ContactForm* se arregla en el 013;
   la tolerancia del rate-limit al almacenamiento bloqueado, en el 012.)
 - **`robots.txt` con `Disallow: /_dev/`**: inocuo; esa ruta no existe en producción.
 - **Añadir ESLint/Prettier/Husky**: sigue sin compensar a esta escala; `astro check` + TS estricto cubren lo
@@ -173,11 +205,8 @@ De la ronda 2026-06 (siguen vigentes):
 
 ## Residuales técnicos registrados (posibles planes futuros)
 
-- Tests de `gcal.ts` (parseo de la respuesta de freeBusy, caché y errores) — el entorno DOM del 016 ya permite
-  escribirlos.
 - Extraer la validación del `ContactForm` a un módulo testeable (hoy es script inline en el `.astro`, sin
   cobertura): es el formulario con más lógica sin tests del repo.
-- Eliminar el `svc as any` de `widget-state.ts` al enviar la reserva (tipos de `services.json`).
 - Reajustar `widths`/`sizes` de `faqs.webp`, `playa-spa.webp` y `relajante-3.webp` (31-81 KB según Lighthouse).
 - Un campo en `site.ts` para "reservas cerradas hasta …" que el widget muestre como aviso propio, si el titular
   quiere un mensaje distinto del genérico de "mes sin huecos" del 016.

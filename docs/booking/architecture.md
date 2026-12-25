@@ -1,12 +1,12 @@
 # Architecture — Sistema de Reservas Voramà
 
-> Módulo de reservas propio que reemplaza Calendly. **100 % client-side, sin backend, sin base de datos.** Forma parte del proyecto `vorama-astro` y respeta sus convenciones generales (ver `docs/architecture.md`, `docs/conventions.md`, `docs/project-rules.md`).
+> Módulo de reservas propio. **100 % client-side, sin backend, sin base de datos.** Forma parte del proyecto `vorama-astro` y respeta sus convenciones generales (ver `docs/architecture.md`, `docs/conventions.md`, `docs/project-rules.md`).
 
 ---
 
 ## 1. Visión general
 
-El cliente abre el widget desde cualquier botón "Reservar" del sitio, ve los huecos libres reales del calendario de Miguel (calculados con sus reglas semanales + lectura "free/busy" del calendario), elige hora, rellena sus datos, y envía la solicitud. Miguel recibe un email con todos los datos. Toda confirmación, cancelación y pago se gestionan manualmente fuera del sistema (WhatsApp + metálico/presencial).
+El cliente abre el widget desde cualquier botón "Reservar" del sitio, ve los huecos libres reales del calendario de Miguel (calculados con sus reglas semanales + lectura "free/busy" del calendario), elige hora, rellena sus datos, y envía la solicitud. Miguel recibe un email con todos los datos. Toda confirmación, cancelación y pago se gestionan manualmente fuera del sistema (contacto directo + pago presencial).
 
 **Decisiones que definen este diseño:**
 
@@ -59,23 +59,23 @@ El cliente abre el widget desde cualquier botón "Reservar" del sitio, ve los hu
 | Módulo | Responsabilidad |
 |---|---|
 | `types.ts` | Tipos TS compartidos (`Service`, `AvailabilityRule`, `Slot`, `BookingRequest`, …) |
-| `schemas.ts` | Zod schemas — validación runtime del formulario y assertions defensivas |
-| `config.ts` | Constantes: buffer (20 min), max días (60), timezone (`Europe/Madrid`), step de slots (15 min) |
+| `validation.ts` | **Única** fuente de reglas de los datos del cliente: la usan el formulario y `submit.ts`. Sin Zod, para no llevarlo al navegador |
+| `config.ts` | Constantes: buffer (20 min), max días (60), antelación (24 h), step de slots (15 min). La zona horaria es fija: `Europe/Madrid` |
 | `availability.ts` | Generador de slots desde rules + fusión con `busy[]` + buffer |
 | `gcal.ts` | Wrapper de `freeBusy.query` (fetch a `googleapis.com`) con caché en `sessionStorage` (TTL 60 s) |
-| `submit.ts` | POST a `api.web3forms.com/submit` con manejo de errores y reintentos |
+| `submit.ts` | POST a `api.web3forms.com/submit`: honeypot, límite de 1 envío/minuto, 20 s de margen |
+| `widget-state.ts` | Estado y pasos del widget (el único que toca el DOM) |
+| `widget-render.ts` | Funciones puras que devuelven el HTML de cada paso |
 
 ### 3.3. Componentes (`src/components/booking/`)
 
-UI declarativa en `.astro` + lógica en módulo TS aparte. Patrón vanilla, sin frameworks.
-
-Ver `component-inventory.md` para el listado completo.
+Solo `BookingDialog.astro`: contenedor, estilos y carga diferida del widget. Los pasos no son componentes Astro: los pinta `widget-render.ts`.
 
 ### 3.4. Integración con el chasis del sitio
 
 - Reutiliza `src/components/interactive/Dialog.astro` (focus trap, ESC, backdrop click) **sin modificarlo**.
-- `BookingDialog.astro` se incluye una sola vez en `src/layouts/BaseLayout.astro` (sustituyendo el actual `<CalendlyDialog />`).
-- `src/components/sections/ReservaCard.astro` cambia solo dos atributos: `data-dialog="booking"` y añade `data-service-id` + `data-duration-min`.
+- `BookingDialog.astro` se incluye una sola vez en `src/layouts/BaseLayout.astro`.
+- Un botón abre la reserva con `data-dialog="booking"`; con `data-service-id` + `data-duration-min` va directo al calendario.
 
 ---
 
@@ -89,10 +89,11 @@ Ver `component-inventory.md` para el listado completo.
    - Llama a `gcal.ts → freeBusy.query` con `timeMin/timeMax` del mes (usa caché si la hay).
    - Filtra slots que solapen con `busy[]` extendido por `BUFFER_MIN`.
    - Devuelve `{ days: Map<YYYY-MM-DD, Slot[]> }`.
+   - Al abrir, si el mes no tiene huecos salta al primero que los tenga; si no hay en los 60 días, lo dice. No se puede navegar fuera de ese plazo.
 4. Usuario navega el calendario, elige día → `TimeSlotList` muestra los slots libres → elige hora.
-5. `BookingForm` recoge nombre, email, teléfono, notas, consent RGPD. Honeypot oculto `botcheck`.
+5. `BookingForm` recoge nombre, email, teléfono, salud (con consentimiento explícito), notas y consent RGPD. Honeypot oculto `botcheck`.
 6. `BookingSummary` muestra el resumen. Botón "Solicitar".
-7. `submit.ts` valida con Zod → POST a Web3Forms con el cuerpo formateado.
+7. Se vuelve a consultar el calendario sin caché. Si el hueco ya no está libre → `INVALID_SLOT` y «Elegir otra hora», conservando los datos. Si la consulta falla, se envía igual. Después `submit.ts` valida → POST a Web3Forms.
 8. Éxito → `BookingSuccess` ("Hemos recibido tu solicitud. Miguel se pondrá en contacto contigo en breve.").
 9. Miguel recibe el email → decide:
    - Aceptar: crea evento en su Google Calendar manualmente y avisa al cliente (teléfono o email que dejó en la solicitud).
@@ -110,7 +111,7 @@ Ver `component-inventory.md` para el listado completo.
 - **BookingRequest** (runtime): `{ serviceId, startISO, customer, hp_website }`.
 - No hay entidad `Booking` persistida.
 
-Ver `booking-system-spec.md` para schemas Zod completos.
+Tipos en `types.ts`; reglas del cliente en `validation.ts`.
 
 ---
 
@@ -122,7 +123,8 @@ PUBLIC_GCAL_CALENDAR_ID=
 PUBLIC_WEB3FORMS_KEY=
 PUBLIC_BOOKING_BUFFER_MIN=20
 PUBLIC_BOOKING_MAX_DAYS_AHEAD=60
-PUBLIC_BOOKING_TIMEZONE=Europe/Madrid
+PUBLIC_BOOKING_MIN_ADVANCE_HOURS=24
+PUBLIC_BOOKING_SLOT_STEP_MIN=15
 ```
 
 Inyectadas en build via `import.meta.env.PUBLIC_*`. Las restricciones de seguridad están en el lado del proveedor:
@@ -135,7 +137,7 @@ Inyectadas en build via `import.meta.env.PUBLIC_*`. Las restricciones de segurid
 
 ## 7. Performance y caché
 
-- Disponibilidad cacheada en `sessionStorage` con TTL **60 s** por (mes, serviceId). Reduce llamadas en navegación rápida del calendario.
+- Disponibilidad cacheada en `sessionStorage` con TTL **60 s** por mes. Reduce llamadas en navegación rápida del calendario.
 - Bundle del widget: target < 15 KB (gzip). Sin frameworks. Carga lazy: el módulo TS se importa dinámicamente al primer `vrm:dialog-open` con `dialogId='booking'`.
 - Lighthouse mobile target: ≥ 90 Performance, ≥ 95 Accessibility, SEO 100 (igual que el resto del sitio).
 
@@ -144,8 +146,8 @@ Inyectadas en build via `import.meta.env.PUBLIC_*`. Las restricciones de segurid
 ## 8. Accesibilidad
 
 - Focus trap heredado del `Dialog.astro` existente.
-- `CalendarPicker`: `role="grid"`, celdas con `aria-disabled` cuando no hay slots, navegación por flechas + Home/End + PageUp/PageDown (mes anterior/siguiente).
-- `TimeSlotList`: `role="listbox"`, slots con `role="option"` y `aria-selected`.
+- `CalendarPicker`: `role="grid"`, celdas con `aria-disabled` cuando no hay slots, navegación por flechas.
+- Horarios: lista de botones con `aria-pressed`.
 - Cambios de paso anunciados con `aria-live="polite"`.
 - Errores de validación con `aria-describedby` y mensajes textuales.
 - Mobile: dialog full-screen, slots como botones ≥ 44 × 44 px.
@@ -159,10 +161,10 @@ Inyectadas en build via `import.meta.env.PUBLIC_*`. Las restricciones de segurid
 |---|---|
 | API key Google scrapeable | Restringida por HTTP referrer al dominio + a Calendar API. Alertas de quota en Google Cloud al 50 % y 80 % del free tier (1 M req/día). |
 | Web3Forms 250/mes insuficiente | Volumen actual lo cubre; si se llega al límite, plan paid o swap a Formspree. |
-| Race condition (dos solicitudes mismo slot) | Aceptable: la segunda verá el slot libre porque Miguel aún no creó el evento. Miguel lo resuelve contactando al cliente. |
+| Dos solicitudes para el mismo hueco | El calendario se vuelve a consultar al enviar. Si Miguel aún no lo ha apuntado, es aceptable: la segunda verá el slot libre porque Miguel aún no creó el evento. Miguel lo resuelve contactando al cliente. |
 | URL del calendario filtrada | Solo expone busy times opacos, no detalles. Riesgo bajo. |
 | Dominio propio (`https://vorama.es`, `base: '/'`) | Tener en cuenta en URLs internas y en el referrer de la API key. |
-| GCal o Web3Forms caídos | El widget muestra `BookingError` con CTA a email como fallback. |
+| GCal o Web3Forms caídos | El widget muestra el error con el email como alternativa. `health.yml` vigila GCal cada día; Web3Forms no se puede probar sin enviar un email. |
 
 ---
 
@@ -170,7 +172,6 @@ Inyectadas en build via `import.meta.env.PUBLIC_*`. Las restricciones de segurid
 
 - `conventions.md` — naming, schemas, errores, i18n.
 - `project-rules.md` — reglas duras del módulo.
-- `migration-roadmap.md` — fases C1–C4.
-- `component-inventory.md` — lista de componentes y módulos.
+- `migration-roadmap.md`, `component-inventory.md` — históricos.
 - `booking-system-spec.md` — especificación funcional + setup paso a paso.
 - `../architecture.md` — arquitectura general del sitio.

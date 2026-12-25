@@ -11,7 +11,7 @@
 - **Astro static** con `output: 'static'`. Sigue desplegándose en GitHub Pages.
 - **TypeScript estricto** en todos los módulos `src/lib/booking/`.
 - **Vanilla TS** para la lógica del widget (sin React/Vue/Svelte/Preact).
-- **Zod** para validación de schemas (build-time y runtime).
+- **Zod** solo en build. En el navegador, `validation.ts`: con Zod el JS pesaba el triple.
 - **Content Collections** de Astro para `services` y `availability-rules`.
 - **CSS scoped** dentro de cada componente `.astro`. Nesting nativo.
 - **Tokens `--vrm-*`** del proyecto para colores, espaciados, tipografía, radius, shadows, transitions.
@@ -22,12 +22,12 @@
 
 ### Producto
 
-- **Solicitudes "pending"** que Miguel confirma manualmente fuera del sistema (WhatsApp).
+- **Solicitudes "pending"** que Miguel confirma manualmente fuera del sistema.
 - **Email a Miguel** vía Web3Forms como único registro de la reserva.
 - **6 servicios** del catálogo: californiano-90/120, cuatro-manos-60/90, para-dos-60/90.
 - **Buffer entre reservas** configurable (default 20 min).
 - **Reglas semanales** distintas por servicio (cada serviceId puede tener franjas distintas por día de la semana).
-- **Cancelación y reprogramación** vía WhatsApp con Miguel.
+- **Cancelación y reprogramación** contactando con Miguel.
 - **Pago en metálico o presencial** (no online).
 
 ---
@@ -58,8 +58,8 @@
 
 ### Producto
 
-- ❌ **Confirmación automática al cliente** por email/SMS. Lo hace Miguel manualmente por WhatsApp.
-- ❌ **Auto-cancelación por el cliente** desde el widget. Solo por WhatsApp con Miguel.
+- ❌ **Confirmación automática al cliente** por email/SMS. Lo hace Miguel manualmente.
+- ❌ **Auto-cancelación por el cliente** desde el widget. Solo contactando con Miguel.
 - ❌ **Selector de terapeuta**. Solo hay uno (Miguel).
 - ❌ **Multi-idioma** (catalán, inglés). Solo español en el MVP.
 - ❌ **Reservas con > 60 días de antelación**. Límite hardcodeado en `config.ts`.
@@ -96,18 +96,12 @@ Cambios que NO son automáticos: deben proponerse al usuario y validarse antes d
 
 ---
 
-## 5. Antes del cutover
+## 5. ANTES DE PUBLICAR UN CAMBIO DEL WIDGET
 
-Checklist obligatoria antes de hacer el swap `CalendlyDialog` → `BookingDialog` en producción:
-
-- [ ] Lighthouse mobile en una página con widget abierto: **Performance ≥ 90, Accessibility ≥ 95, SEO 100**.
-- [ ] Smoke test manual: abrir widget desde Header desktop, Header mobile, ReservaCard de cada servicio, botón Sobre Mí. Comprobar que el `serviceId` correcto se pasa.
-- [ ] Smoke test manual: solicitar una reserva real → confirmar que llega el email a Miguel → confirmar que aparece su evento manualmente en GCal y que la siguiente consulta al widget marca ese slot como ocupado.
-- [ ] Probar 3 navegadores: Chrome, Safari, Firefox. Probar al menos un mobile real (iOS Safari).
-- [ ] Probar offline: el widget muestra `BookingError` con CTA de email.
-- [ ] Verificar que la API key Google está restringida por referrer al dominio final.
-- [ ] Eliminar todas las referencias a `calendly.com` y al script `widget.js`.
-- [ ] Build limpio sin warnings de TypeScript ni de Astro.
+- [ ] `npm run check`, `npm test` y `npm run build` pasan.
+- [ ] Flujo completo probado con `npm run preview` e interceptando `fetch` (Web3Forms envía un email real).
+- [ ] Probado también: hueco ocupado al enviar, agenda sin huecos y Google Calendar caído.
+- [ ] Se puede completar solo con el teclado.
 
 ---
 

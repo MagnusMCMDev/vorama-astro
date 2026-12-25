@@ -1,5 +1,8 @@
 # Component Inventory — Sistema de Reservas Voramà
 
+> **Histórico**: plan de construcción previo al lanzamiento. No describe el sitio actual; no lo uses como referencia.
+> Estado real: `architecture.md` §3.
+
 > Inventario tipado de todos los componentes y módulos del módulo de reservas. Sigue el estilo del `docs/component-inventory.md` general del proyecto.
 
 ---

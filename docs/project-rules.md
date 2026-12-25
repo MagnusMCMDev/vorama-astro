@@ -1,15 +1,15 @@
 # Project Rules — Voramà Astro
 
 > Lo que se permite, lo que no, y por qué.
-> Última revisión: 2026-05-08.
+> Última revisión: 2026-12-25.
 
 ## ✅ SE PERMITE
 
 ### Tecnologías
-- **Astro 4.x+** con TypeScript estricto.
+- **Astro 7** con TypeScript estricto.
 - **CSS plano** + Astro `<style>` scoped + nesting nativo.
 - **Custom properties** (`--vrm-*`) como sistema de tokens.
-- **Zod** para validar schemas de Content Collections.
+- **Zod** para validar las Content Collections (solo en build: no va al navegador).
 - **astro:assets** (`<Image>`, `<Picture>`) para imágenes optimizadas.
 - **JS vanilla** en `<script>` de componentes para interactividad mínima.
 - **GitHub Actions** para CI/CD.
@@ -22,21 +22,21 @@
 - IntersectionObserver para sticky/lazy/scroll behavior.
 - Animation API y CSS transitions para movimiento.
 - Self-host de fuentes (`.woff2` subset latin).
-- Form action a `https://wa.me/...` con interceptor JS que arma el mensaje.
-- JSON-LD por página, generado desde un componente `SEO`.
+- Formularios por Web3Forms con `fetch`.
+- JSON-LD por página, con la prop `jsonLd` de `BaseLayout`.
 
 ### Decisiones de producto
 - Mantener URLs actuales (continuidad SEO).
 - Preservar nombres de imágenes y alt text del WP estático actual.
 - Preservar copys (textos) — son la mejor versión auditada.
-- Calendly como widget popup (lazy load on click) hasta que se construya el sistema de reservas propio.
+- Sin teléfono ni WhatsApp públicos: el contacto es por email, formulario e Instagram (decisión del titular, 2026-12-10).
 
 ## 🚫 NO SE PERMITE
 
-### Tecnologías prohibidas (en B1–B7)
+### Tecnologías prohibidas
 - **jQuery** — eliminado a propósito en M2 del proyecto anterior. No vuelve.
 - **Tailwind / utility-first frameworks** — añade complejidad sin valor en este tamaño de proyecto.
-- **React, Vue, Svelte** — sin necesidad real. Si llega (sistema de reservas), se evalúa entonces.
+- **React, Vue, Svelte** — sin necesidad real.
 - **SCSS** — Astro CSS plano + nesting nativo cubre todo. SCSS añade build step y sintaxis sin ganancia.
 - **Bootstrap, Bulma, etc.** — no aporta nada que CSS scoped no resuelva mejor.
 
@@ -72,7 +72,7 @@ Estos puntos pueden tener excepciones, pero se discuten y se actualiza este docu
 
 - Añadir un framework de hidratación (React/Vue/Svelte/Preact) — solo si lo justifica la reserva.
 - Añadir SCSS — solo si CSS plano deja de ser suficiente.
-- Cambiar `output: 'static'` a `'hybrid'` — al activar reservas server-side.
+- Añadir rutas de servidor (adapter + `prerender = false`) — exige cambiar de hosting.
 - Migrar de GitHub Pages a Cloudflare/Netlify/Vercel — al final, evaluado por brotli + custom headers.
 - Cambiar la jerarquía de URLs — solo si se decide reestructurar el SEO completo.
 - Introducir un CMS externo (Storyblok, Sanity, etc.) — si la edición de contenido se hace pesada para el cliente.
@@ -100,12 +100,11 @@ Antes de marcar una página como terminada:
 - [ ] JSON-LD presente (LocalBusiness por defecto + extras si aplica).
 - [ ] Imagen LCP con preload + fetchpriority.
 - [ ] Lighthouse local: Performance > 90, Accessibility > 95, SEO 100.
-- [ ] Diff visual contra `MagnusMCMDev.github.io/<misma-ruta>/` aceptable (puede mejorar, no debe empeorar).
 - [ ] 0 broken links internos.
 
 ## 🔧 Antes de cada PR / commit
 
-- `npm run build` pasa.
+- `npm run check`, `npm test` y `npm run build` pasan.
 - `npm run preview` se ve correcto.
 - Lighthouse local sobre la página tocada (si es UI).
 - No deja `console.log` ni archivos temporales.
