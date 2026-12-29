@@ -46,8 +46,8 @@ function fmtRating(n: number): string {
   return n.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 }
 
-const rating = SITE_CONFIG.googleBusiness?.rating ?? 4.9;
-const reviewCount = SITE_CONFIG.googleBusiness?.count ?? 80;
+const rating = SITE_CONFIG.googleBusiness.rating;
+const reviewCount = SITE_CONFIG.googleBusiness.count;
 ---
 
 <div class:list={['gbr', `gbr--${variant}`]}>
@@ -83,14 +83,14 @@ const reviewCount = SITE_CONFIG.googleBusiness?.count ?? 80;
             </blockquote>
             <p class="gbr__meta">
               <span class="gbr__stars" aria-label={`${r.data.rating} de 5`}>{stars(r.data.rating)}</span>
-              <span class="gbr__time">{relativeTime(r.data.date)}</span>
+              <span>{relativeTime(r.data.date)}</span>
             </p>
           </>
         ) : (
           <>
             <p class="gbr__meta">
               <span class="gbr__stars" aria-label={`${r.data.rating} de 5`}>{stars(r.data.rating)}</span>
-              <span class="gbr__time">{relativeTime(r.data.date)}</span>
+              <span>{relativeTime(r.data.date)}</span>
             </p>
             <p class="gbr__text">{r.data.text}</p>
           </>

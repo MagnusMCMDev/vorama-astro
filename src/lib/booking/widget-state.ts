@@ -24,7 +24,7 @@ import { SITE_CONFIG } from '../../config/site.ts';
 interface WidgetState {
   /**
    * Tipo de masaje. Null cuando el hub muestra los 3 tipos a la vez
-   * (botón del header sin data-service-type). Se fija al elegir una opción.
+   * (botón del header). Se fija al elegir una opción.
    */
   serviceType: ServiceType | null;
   /** Servicio concreto (tipo + duración), se fija tras el paso 'duration'. */
@@ -46,6 +46,9 @@ interface WidgetState {
   isSubmitting: boolean;
   errorCode: string | null;
 }
+
+/** Campos de texto del formulario; coinciden con el `name` de cada input. */
+const TEXT_FIELDS = ['name', 'email', 'phone', 'notes', 'healthNotes'] as const;
 
 function emptyForm(): FormState {
   return { name: '', email: '', phone: '', notes: '', health: '', healthNotes: '', healthConsent: false, errors: {}, consent: false };
@@ -82,7 +85,7 @@ export function mountWidget(container: HTMLElement, options: MountOptions): void
   // null → hub completo (3 tipos); string → tipo concreto o derivado del serviceId
   const initServiceType: ServiceType | null = isDirect
     ? (options.serviceId.split('-').slice(0, -1).join('-') as ServiceType)
-    : (options.serviceType ?? null);
+    : null;
 
   const state: WidgetState = {
     serviceType: initServiceType,
@@ -386,10 +389,8 @@ export function mountWidget(container: HTMLElement, options: MountOptions): void
     if (form) {
       form.querySelectorAll<HTMLInputElement|HTMLTextAreaElement>('input,textarea').forEach((inp) => {
         inp.addEventListener('input', () => {
-          const n = inp.name as keyof FormState;
-          if (n === 'name' || n === 'email' || n === 'phone' || n === 'notes' || n === 'healthNotes') {
-            (state.form as any)[n] = inp.value;
-          }
+          const field = TEXT_FIELDS.find((f) => f === inp.name);
+          if (field) state.form[field] = inp.value;
         });
       });
       const checkbox = form.querySelector<HTMLInputElement>('[name="consentRgpd"]');
@@ -409,9 +410,9 @@ export function mountWidget(container: HTMLElement, options: MountOptions): void
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         // Leer valores actuales del DOM
-        ['name','email','phone','notes','healthNotes'].forEach((f) => {
+        TEXT_FIELDS.forEach((f) => {
           const el = form.querySelector<HTMLInputElement>(`[name="${f}"]`);
-          if (el) (state.form as any)[f] = el.value;
+          if (el) state.form[f] = el.value;
         });
         const health = form.querySelector<HTMLInputElement>('[name="health"]:checked')?.value;
         state.form.health = health === 'yes' || health === 'no' ? health : '';

@@ -4,7 +4,7 @@
    NO incluir estilos de componentes aquí.
    ============================================================ */
 
-/* ── Fuentes self-hosted (latin subset, Fase A) ──────────── */
+/* ── Fuentes self-hosted (latin subset) ──────────────────── */
 /* Vite resuelve las rutas relativas y hace hash de los archivos */
 
 @font-face {
@@ -148,19 +148,4 @@ ol[role='list'] {
   outline: 2px solid var(--vrm-color-primary);
   outline-offset: 3px;
   border-radius: var(--vrm-radius-sm);
-}
-
-/* ── Utilidades globales ─────────────────────────────────── */
-
-/* Oculto visualmente pero accesible para screen readers */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border-width: 0;
 }

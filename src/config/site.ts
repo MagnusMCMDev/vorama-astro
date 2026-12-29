@@ -1,19 +1,12 @@
 // ============================================================
 // site.ts — Single source of truth de datos del negocio
-// Usado en JSON-LD, Header, Footer y SEO.
+// Usado en los datos estructurados, la cabecera, el pie y las reservas.
 // Cambiar aquí si cambia el nombre, el email, la dirección, etc.
 // ============================================================
 
-export const SITE_NAME = 'Voramà Terapias';
-export const SITE_TAGLINE = 'Masaje Californiano en Barcelona';
-
-// URL del sitio definitivo (producción)
-export const SITE_URL = 'https://vorama.es';
-
 export const SITE_CONFIG = {
-  name: SITE_NAME,
-  tagline: SITE_TAGLINE,
-  url: SITE_URL,
+  name: 'Voramà Terapias',
+  url: 'https://vorama.es',
   description:
     'Centro de masaje californiano en Barcelona. Sesiones individuales, a cuatro manos, en pareja y para eventos corporativos.',
   // Sin teléfono público desde 2026-12: el contacto es por email y formulario.

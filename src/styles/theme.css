@@ -60,13 +60,10 @@
   --vrm-space-lg:  2rem;     /* 32px */
   --vrm-space-xl:  4rem;     /* 64px */
   --vrm-space-2xl: 6rem;     /* 96px */
-  --vrm-space-3xl: 8rem;     /* 128px */
 
   /* ── Layout ──────────────────────────────────────────────── */
 
   --vrm-container-width:   1200px;
-  --vrm-container-narrow:  750px;
-  --vrm-section-padding-y: var(--vrm-space-xl);
   --vrm-header-height:     72px;
 
   /* ── Radios ──────────────────────────────────────────────── */
@@ -86,7 +83,6 @@
 
   --vrm-transition-fast: 150ms ease;
   --vrm-transition-base: 250ms ease;
-  --vrm-transition-slow: 400ms ease;
 
   /* ── Breakpoints (referencia — úsalos en @media) ─────────── */
   /* mobile: 375px | tablet: 768px | desktop: 1024px | wide: 1280px */

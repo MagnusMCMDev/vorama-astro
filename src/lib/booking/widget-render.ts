@@ -18,7 +18,7 @@ const SERVICES = servicesData as SvcEntry[];
 export function getService(id: string) { return SERVICES.find((s) => s.id === id); }
 
 /** Nombre legible por ServiceType */
-export const SERVICE_TYPE_LABELS: Record<ServiceType, string> = {
+const SERVICE_TYPE_LABELS: Record<ServiceType, string> = {
   'californiano':  'Masaje Californiano',
   'cuatro-manos':  'Masaje Cuatro Manos',
   'para-dos':      'Masaje Para Dos',
@@ -32,7 +32,7 @@ const SERVICE_TYPE_DESCRIPTIONS: Record<ServiceType, string> = {
 };
 
 /** Variantes (duración + precio) agrupadas por tipo de servicio */
-export const SERVICE_TYPE_VARIANTS: Record<ServiceType, SvcEntry[]> = {
+const SERVICE_TYPE_VARIANTS: Record<ServiceType, SvcEntry[]> = {
   'californiano':  SERVICES.filter((s) => s.id.startsWith('californiano-')),
   'cuatro-manos':  SERVICES.filter((s) => s.id.startsWith('cuatro-manos-')),
   'para-dos':      SERVICES.filter((s) => s.id.startsWith('para-dos-')),
@@ -81,7 +81,7 @@ function renderTypeBlock(serviceType: ServiceType): string {
 
 /**
  * Hub completo: muestra los 3 tipos de masaje con sus opciones de duración.
- * Usado cuando el botón no especifica serviceType (p.ej. botón "Reserva" del header).
+ * Es lo que abre el botón «Reserva» de la cabecera.
  */
 export function renderServiceHub(): string {
   const blocks = SERVICE_TYPE_ORDER.map(renderTypeBlock).join('<hr class="bw-hub__divider">');
@@ -90,7 +90,7 @@ export function renderServiceHub(): string {
 
 /**
  * Selector de duración para un tipo de masaje concreto.
- * Usado cuando el botón ya especifica serviceType (p.ej. data-service-type="californiano").
+ * Se muestra al pulsar «← Cambiar duración» desde el calendario.
  */
 export function renderDurationPicker(serviceType: ServiceType): string {
   const label = SERVICE_TYPE_LABELS[serviceType];
@@ -115,7 +115,7 @@ export function renderDurationPicker(serviceType: ServiceType): string {
 
 // ── Paso 1: CalendarPicker ────────────────────────────────────────────────────
 
-export interface CalendarRenderState {
+interface CalendarRenderState {
   serviceId: string;
   durationMin: number;
   year: number;

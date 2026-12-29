@@ -9,13 +9,11 @@ interface CarouselImage {
 
 interface Props {
   images: CarouselImage[];
-  /** ID único si hay más de un carrusel en la misma página */
-  id?: string;
-  /** ms entre transiciones automáticas. Por defecto 5000. 0 desactiva. */
-  autoplayMs?: number;
+  /** ID único en la página */
+  id: string;
 }
 
-const { images, id = 'carousel', autoplayMs = 5000 } = Astro.props;
+const { images, id } = Astro.props;
 ---
 
 <div
@@ -24,7 +22,6 @@ const { images, id = 'carousel', autoplayMs = 5000 } = Astro.props;
   aria-label="Galería de imágenes"
   aria-roledescription="carrusel"
   id={id}
-  data-autoplay={autoplayMs}
 >
   <div class="carousel__track" id={`${id}-track`}>
     {images.map((img, i) => (
@@ -58,16 +55,14 @@ const { images, id = 'carousel', autoplayMs = 5000 } = Astro.props;
           <polyline points="9 18 15 12 9 6"/>
         </svg>
       </button>
-      {autoplayMs > 0 && (
-        <button type="button" class="carousel__toggle" data-carousel-toggle data-state="playing" aria-label="Pausar el pase automático de imágenes">
-          <svg class="carousel__icon carousel__icon--pause" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>
-          </svg>
-          <svg class="carousel__icon carousel__icon--play" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M8 5v14l11-7z"/>
-          </svg>
-        </button>
-      )}
+      <button type="button" class="carousel__toggle" data-carousel-toggle data-state="playing" aria-label="Pausar el pase automático de imágenes">
+        <svg class="carousel__icon--pause" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>
+        </svg>
+        <svg class="carousel__icon--play" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+      </button>
     </>
   )}
 </div>
@@ -88,7 +83,6 @@ const { images, id = 'carousel', autoplayMs = 5000 } = Astro.props;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     scrollbar-width: none;
-    -ms-overflow-style: none;
 
     &::-webkit-scrollbar {
       display: none;
@@ -212,11 +206,13 @@ const { images, id = 'carousel', autoplayMs = 5000 } = Astro.props;
 </style>
 
 <script>
+  /** Tiempo entre transiciones automáticas. */
+  const AUTOPLAY_MS = 5000;
+
   type Carousel = {
     el: HTMLElement;
     track: HTMLElement;
     slides: HTMLElement[];
-    autoplayMs: number;
     timer: number | null;
     /** Pausado por el usuario (botón) o por preferir movimiento reducido. */
     paused: boolean;
@@ -228,10 +224,9 @@ const { images, id = 'carousel', autoplayMs = 5000 } = Astro.props;
     if (!track) return null;
     const slides = Array.from(el.querySelectorAll<HTMLElement>('.carousel__slide'));
     if (slides.length < 2) return null;
-    const autoplayMs = Number(el.dataset.autoplay ?? '0');
     const paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const toggle = el.querySelector<HTMLButtonElement>('[data-carousel-toggle]');
-    return { el, track, slides, autoplayMs, timer: null, paused, toggle };
+    return { el, track, slides, timer: null, paused, toggle };
   }
 
   function currentIndex(c: Carousel): number {
@@ -251,9 +246,9 @@ const { images, id = 'carousel', autoplayMs = 5000 } = Astro.props;
   function prev(c: Carousel): void { goTo(c, currentIndex(c) - 1); }
 
   function startAutoplay(c: Carousel): void {
-    if (c.autoplayMs <= 0 || c.paused) return;
+    if (c.paused) return;
     stopAutoplay(c);
-    c.timer = window.setInterval(() => next(c), c.autoplayMs);
+    c.timer = window.setInterval(() => next(c), AUTOPLAY_MS);
   }
 
   function stopAutoplay(c: Carousel): void {

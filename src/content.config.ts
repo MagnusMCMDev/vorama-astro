@@ -2,32 +2,9 @@ import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// ── services ─────────────────────────────────────────────────
-// 5 archivos Markdown en src/content/services/*.md
-const servicesCollection = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/services' }),
-  schema: ({ image }) =>
-    z.object({
-      slug: z.string(),
-      title: z.string(),
-      shortDescription: z.string().max(160),
-      duration: z.string(),
-      price: z.string(),
-      heroImage: image(),
-      heroAlt: z.string(),
-      benefits: z.array(z.string()),
-      order: z.number().int().positive(),
-      schemaServiceType: z.string(),
-      cta: z.object({
-        label: z.string(),
-        href: z.string(),
-      }),
-    }),
-});
-
 // ── faqs ─────────────────────────────────────────────────────
 // Array JSON en src/content/faqs/faqs.json
-// Cada item tiene campo id requerido por Astro 5/6 file() loader.
+// Cada elemento necesita un campo id (lo exige el loader file()).
 const faqsCollection = defineCollection({
   loader: file('./src/content/faqs/faqs.json'),
   schema: z.object({
@@ -108,7 +85,6 @@ const bookingAvailabilityRulesCollection = defineCollection({
 });
 
 export const collections = {
-  services:                 servicesCollection,
   faqs:                     faqsCollection,
   reviews:                  reviewsCollection,
   legal:                    legalCollection,

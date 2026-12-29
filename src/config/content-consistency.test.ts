@@ -6,7 +6,7 @@ import { SITE_CONFIG } from './site.ts';
 // Los precios y el horario están escritos en varios sitios. Si se cambia uno y se olvida otro,
 // la web enseñaría un precio distinto del que llega en la reserva: que falle aquí, no en producción.
 const sources = import.meta.glob(
-  ['../pages/**/*.astro', '!../pages/_dev/**', '../components/interactive/ContactForm.astro', '../content/services/*.md'],
+  ['../pages/**/*.astro', '../components/interactive/ContactForm.astro'],
   { query: '?raw', import: 'default', eager: true },
 ) as Record<string, string>;
 
