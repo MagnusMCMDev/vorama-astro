@@ -41,5 +41,4 @@ en una **solicitud que llegue al email de Miguel**, sin perder ninguna en silenc
 - `output: 'static'`, GitHub Pages con dominio propio (`vorama.es`), `base: '/'`. No introducir
   backend ni rutas de servidor sin discutirlo (ver `docs/project-rules.md`).
 - Mantener las URLs actuales (continuidad SEO).
-- Las páginas de prueba viven en `src/pages/_dev/` (no se publican).
 - Sin teléfono ni WhatsApp públicos (decisión del titular).

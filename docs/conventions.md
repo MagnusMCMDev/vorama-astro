@@ -8,13 +8,13 @@
 - **Código** (variables, funciones, tipos): inglés.
 - **Contenido** (textos, frontmatter, comentarios de copy): español.
 - **Comentarios técnicos en código**: español OK si aclara contexto del negocio; inglés para conceptos técnicos universales.
-- **Mensajes de commit**: español, modo imperativo (ej. "Añadir HeroBanner componente").
+- **Mensajes de commit**: español, modo imperativo (ej. "Añadir componente PageHeader").
 
 ## 2. Naming de archivos
 
 | Tipo | Convención | Ejemplo |
 |---|---|---|
-| Componente Astro | `PascalCase.astro` | `HeroBanner.astro`, `ContactForm.astro` |
+| Componente Astro | `PascalCase.astro` | `PageHeader.astro`, `ContactForm.astro` |
 | Layout | `PascalCase.astro` | `BaseLayout.astro` |
 | Página | `kebab-case/index.astro` (= URL) | `masaje-californiano-relajante/index.astro` |
 | Markdown contenido | `kebab-case.md` | `relajante.md`, `privacidad.md` |
@@ -76,7 +76,7 @@ Prefijo `--vrm-` para evitar choques con third-party:
 
 /* Evitar */
 .heroBanner { }            /* camelCase */
-.HeroBanner { }            /* PascalCase */
+.PageHeader { }            /* PascalCase */
 .hero_banner { }           /* snake_case */
 .hero-banner__inner__row { } /* BEM profundo */
 ```
@@ -175,11 +175,11 @@ const { title, image, imageAlt, variant = 'cover' } = Astro.props;
 
 ```ts
 // Bien
-import Hero from '~/components/sections/HeroBanner.astro';
-import { siteConfig } from '~/config/site';
+import PageHeader from '~/components/sections/PageHeader.astro';
+import { SITE_CONFIG } from '~/config/site';
 
 // Evitar
-import Hero from '../../components/sections/HeroBanner.astro';
+import PageHeader from '../../components/sections/PageHeader.astro';
 ```
 
 **Orden:**
@@ -239,7 +239,7 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 </BaseLayout>
 ```
 
-`canonical` y `ogImage` se autocompletan si no se pasan (canonical = URL actual, ogImage = JPEG de 1200×630 generado en build desde `src/assets/images/pages/og-default.webp`).
+La URL canónica y la imagen para compartir las pone `BaseLayout` (URL actual y JPEG de 1200×630 generado en build desde `src/assets/images/pages/og-default.webp`).
 
 ## 10. Comentarios
 
@@ -262,7 +262,7 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 **Formato:** sujeto en imperativo, español, ≤ 70 chars. Cuerpo opcional con detalles.
 
 ```
-Añadir HeroBanner con variantes cover y split
+Añadir ReservaCard con precio y duración
 
 - Props: title, image, imageAlt, variant
 - Variant cover: imagen full-bleed, texto sobre overlay

@@ -45,8 +45,8 @@ Estos IDs son contractuales: aparecen en el código, en `services.json`, en `ava
 
 ### Tipos TS
 
-- Entidades: PascalCase singular. `Service`, `AvailabilityRule`, `Slot`, `BookingRequest`, `Customer`, `TimeRange`.
-- Tipos auxiliares: PascalCase descriptivos. `WeekdayKey` (`'0' | '1' | … | '6'`), `BookingStep` (`'calendar' | 'form' | 'summary' | 'success' | 'error'`).
+- Entidades: PascalCase singular. `Service`, `Slot`, `BookingRequest`, `Customer`, `TimeRange`.
+- Tipos auxiliares: PascalCase descriptivos. `BookingStep` (`'calendar' | 'form' | 'summary' | 'success' | 'error'`).
 
 ### CSS
 
