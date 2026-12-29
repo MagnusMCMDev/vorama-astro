@@ -46,7 +46,7 @@ inyectan en el step Build de `.github/workflows/deploy.yml`.
 - `src/pages/` — una página `.astro` por ruta (URLs cerradas por SEO; ver `docs/conventions.md`).
 - `src/components/` — `layout/`, `sections/`, `interactive/`, `booking/`.
 - `src/lib/booking/` — lógica del sistema de reservas (disponibilidad, Google Calendar, Web3Forms).
-- `src/content/` — Content Collections (servicios, FAQs, reseñas, legal, booking) validadas con Zod.
+- `src/content/` — Content Collections (FAQs, reseñas, legal, booking) validadas con Zod.
 - `src/styles/` — `theme.css` (tokens) + `globals.css`.
 - `docs/` — documentación del proyecto (arrancar por aquí, ver abajo).
 

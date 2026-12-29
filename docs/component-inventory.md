@@ -17,7 +17,6 @@
 | `AccordionFAQ` | Preguntas con `<details>` | faqs, sobre el masaje |
 | `MapEmbed` | Mapa que solo se carga al pulsar | contacto |
 | `LegalContent` | Texto legal desde Markdown | 3 páginas legales |
-| `HeroBanner`, `PriceCard` | **Sin usar**: solo en `_dev/components.astro` | — |
 | **interactive/** `Dialog` | `<dialog>` accesible; se abre con `data-dialog="id"` | BookingDialog |
 | `ContactForm` | Formulario de contacto y de vale regalo (`variant`) | contacto, regala |
 | **booking/** `BookingDialog` | Diálogo y estilos del widget de reservas | BaseLayout |

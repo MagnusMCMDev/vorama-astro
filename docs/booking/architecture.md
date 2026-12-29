@@ -58,7 +58,7 @@ El cliente abre el widget desde cualquier botón "Reservar" del sitio, ve los hu
 
 | Módulo | Responsabilidad |
 |---|---|
-| `types.ts` | Tipos TS compartidos (`Service`, `AvailabilityRule`, `Slot`, `BookingRequest`, …) |
+| `types.ts` | Tipos TS compartidos (`Service`, `Slot`, `BookingRequest`, …) |
 | `validation.ts` | **Única** fuente de reglas de los datos del cliente: la usan el formulario y `submit.ts`. Sin Zod, para no llevarlo al navegador |
 | `config.ts` | Constantes: buffer (20 min), max días (60), antelación (24 h), step de slots (15 min). La zona horaria es fija: `Europe/Madrid` |
 | `availability.ts` | Generador de slots desde rules + fusión con `busy[]` + buffer |
@@ -84,7 +84,7 @@ Solo `BookingDialog.astro`: contenedor, estilos y carga diferida del widget. Los
 1. Usuario clica un botón "Reservar" → `Dialog.astro` dispara `vrm:dialog-open` con `detail: { dialogId: 'booking', serviceId, durationMin }`.
 2. `BookingDialog` recibe el evento, abre el `<dialog>` y monta el widget en estado `step=calendar`.
 3. `CalendarPicker` pide a `availability.ts` los días disponibles del mes actual:
-   - Lee la `AvailabilityRule` del `serviceId` (ya en bundle).
+   - Lee la regla semanal del `serviceId` (ya en bundle).
    - Genera slots cada 15 min dentro de las franjas.
    - Llama a `gcal.ts → freeBusy.query` con `timeMin/timeMax` del mes (usa caché si la hay).
    - Filtra slots que solapen con `busy[]` extendido por `BUFFER_MIN`.
@@ -106,7 +106,7 @@ Solo `BookingDialog.astro`: contenedor, estilos y carga diferida del widget. Los
 ## 5. Modelo de dominio (resumen)
 
 - **Service**: `{ id, name, durationMin, priceEur }`. Identificadores: `californiano-90`, `californiano-120`, `cuatro-manos-60`, `cuatro-manos-90`, `para-dos-60`, `para-dos-90`.
-- **AvailabilityRule**: `{ serviceId, weekly: { [weekday: 0..6]: TimeRange[] } }`.
+- **Regla semanal** (`availability-rules.json`): `{ serviceId, weekly: { [weekday: 0..6]: TimeRange[] } }`.
 - **Slot** (runtime): `{ startISO, endISO, serviceId }`.
 - **BookingRequest** (runtime): `{ serviceId, startISO, customer, hp_website }`.
 - No hay entidad `Booking` persistida.

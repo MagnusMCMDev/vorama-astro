@@ -28,11 +28,11 @@ No hay backend, base de datos ni analítica. Tampoco usa ningún modelo de IA en
 
 ```
 src/
-├── pages/            una carpeta por URL (lista cerrada, ver conventions.md §5); _dev/ no se publica
+├── pages/            una carpeta por URL (lista cerrada, ver conventions.md §5)
 ├── layouts/          BaseLayout.astro: único layout, con todo el <head> (SEO, Open Graph, JSON-LD, preloads)
 ├── components/       layout/ · sections/ · interactive/ · booking/  (ver component-inventory.md)
 ├── lib/booking/      sistema de reservas (ver docs/booking/architecture.md)
-├── content/          faqs, reviews, legal, booking (+ services: definida pero sin usar)
+├── content/          faqs, reviews, legal, booking
 ├── config/site.ts    datos del negocio: nombre, email, dirección, horario, redes, valoración
 └── styles/           theme.css (tokens) · globals.css
 public/               CNAME, favicon.svg, logo.svg, robots.txt

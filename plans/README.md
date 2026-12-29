@@ -1,6 +1,21 @@
 # Implementation Plans — Voramà Astro
 
-## Ronda 2026-12 (rama `mejora/auditoria-2026-12`, sin planes numerados)
+## Limpieza 2026-12-29 (rama `mejora/limpieza-codigo`)
+
+Eliminado, porque ninguna página lo usaba: `HeroBanner`, `PriceCard`, `src/pages/_dev/` (Astro ignora las carpetas con
+`_`, no se podía abrir ni en local), la colección `src/content/services/` y sus 5 imágenes, 5 iconos, variantes y
+propiedades que nadie pasaba, tokens CSS, tipos y constantes. Los textos de `services/` siguen en git:
+`git show 9b85c71:src/content/services/eventos.md`.
+
+Actualizado: Astro 7.5.4, `tsconfig` sin `baseUrl` (TypeScript 7 lo retira), `clip` → `clip-path`, sin prefijo de
+Internet Explorer y sin `as any` en el formulario de reservas. Comprobado: las 16 páginas miden y se ven igual que antes en
+móvil y escritorio.
+
+**En espera**: TypeScript 7. `@astrojs/check` 0.9.12 solo admite 5 y 6; el código ya está preparado.
+
+---
+
+## Ronda 2026-12 (PR #13, en producción desde el 2026-12-25)
 
 Auditoría completa con prueba antes/después del mismo recorrido de reserva. Base: `bf07abc`.
 
@@ -25,7 +40,6 @@ resumen, cuando el formulario ya no estaba en la página.
 
 - Respuestas de las 12 FAQs con `"pending": true` (al responder una, quitar la marca).
 - Agenda de Google ocupada de forma continua hasta, al menos, finales de abril de 2027.
-- Decidir si se borran `HeroBanner`, `PriceCard` y `src/content/services/`, que ninguna página usa.
 
 **Siguiente por impacto**: analítica sin cookies (sin ella no se sabe cuántas visitas acaban en solicitud); reseñas
 desde Google; unificar los precios escritos en las páginas con `services.json`.
@@ -167,7 +181,6 @@ De la ronda 2026-09:
   (`vite.build.cssTarget`) si la analítica mostrara tráfico relevante de iOS 15.
 - **Rate-limit de 60 s**: correcto. (El honeypot del widget **no** lo era: arreglado en la ronda 2026-12.) (El del *ContactForm* se arregla en el 013;
   la tolerancia del rate-limit al almacenamiento bloqueado, en el 012.)
-- **`robots.txt` con `Disallow: /_dev/`**: inocuo; esa ruta no existe en producción.
 - **Añadir ESLint/Prettier/Husky**: sigue sin compensar a esta escala; `astro check` + TS estricto cubren lo
   material. Reconsiderar si entra más gente al repo.
 
