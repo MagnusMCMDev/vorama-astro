@@ -29,19 +29,10 @@ export interface Service {
 
 // ── Disponibilidad ────────────────────────────────────────────────────────────
 
-/** Día de la semana: 0 = domingo, 1 = lunes, …, 6 = sábado */
-export type WeekdayKey = '0' | '1' | '2' | '3' | '4' | '5' | '6';
-
 /** Franja horaria expresada en HH:mm (24h). */
 export interface TimeRange {
   start: string; // 'HH:mm'
   end: string;   // 'HH:mm'
-}
-
-/** Regla semanal de disponibilidad para un servicio. */
-export interface AvailabilityRule {
-  serviceId: ServiceId;
-  weekly: Record<WeekdayKey, TimeRange[]>;
 }
 
 // ── Slot ─────────────────────────────────────────────────────────────────────
@@ -55,7 +46,7 @@ export interface Slot {
 
 // ── Reserva (transitoria) ─────────────────────────────────────────────────────
 
-export interface Customer {
+interface Customer {
   name: string;
   email: string;
   phone: string;
@@ -98,15 +89,4 @@ export type BookingStep = 'duration' | 'calendar' | 'form' | 'summary' | 'succes
  */
 export type MountOptions =
   | { mode: 'direct'; serviceId: ServiceId; durationMin: number }
-  | { mode: 'hub'; serviceType?: ServiceType };
-
-// ── Errores ───────────────────────────────────────────────────────────────────
-
-export type BookingErrorCode =
-  | 'GCAL_DOWN'     // Google Calendar no responde o da error
-  | 'SUBMIT_FAILED' // Web3Forms no responde o da error
-  | 'OFFLINE'       // Sin conexión a internet
-  | 'INVALID_SLOT'  // El slot ya no está disponible al enviar
-  | 'INVALID_REQUEST' // Datos incompletos o incorrectos (el formulario debería haberlo impedido)
-  | 'RATE_LIMIT'    // Otra solicitud enviada hace menos de 1 minuto
-  | 'BOT';          // Honeypot relleno
+  | { mode: 'hub' };

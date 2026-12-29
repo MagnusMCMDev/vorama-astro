@@ -6,19 +6,16 @@ interface FaqItem {
 
 interface Props {
   items: FaqItem[];
-  /** Si true, solo un item abierto a la vez */
-  exclusive?: boolean;
-  /** Nombre del grupo (para aislar acordeones en la misma página). Auto-generado si no se pasa. */
-  groupName?: string;
 }
 
-const { items, exclusive = false, groupName } = Astro.props;
-const autoGroup = groupName ?? `faq-group-${Math.random().toString(36).slice(2, 9)}`;
+const { items } = Astro.props;
+// Mismo `name` en todo el acordeón: el navegador deja solo una respuesta abierta a la vez.
+const group = `faq-group-${Math.random().toString(36).slice(2, 9)}`;
 ---
 
-<div class="accordion-faq" data-exclusive={exclusive ? 'true' : undefined}>
+<div class="accordion-faq">
   {items.map((item) => (
-    <details class="accordion-faq__item" name={exclusive ? autoGroup : undefined}>
+    <details class="accordion-faq__item" name={group}>
       <summary class="accordion-faq__question">
         <span>{item.question}</span>
         <!-- Indicador visual animado -->

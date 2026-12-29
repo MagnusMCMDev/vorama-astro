@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /_dev/
 
 Sitemap: https://vorama.es/sitemap-index.xml

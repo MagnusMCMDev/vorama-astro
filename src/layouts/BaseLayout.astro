@@ -20,14 +20,8 @@ interface Props {
   title: string;
   /** <meta name="description"> — 120-160 chars recomendado. */
   description: string;
-  /** URL canónica. Por defecto: URL actual de la request. */
-  canonical?: string | undefined;
-  /** URL absoluta de la imagen Open Graph. Por defecto: se genera a partir de og-default.webp (captura del vídeo sin franjas). */
-  ogImage?: string | undefined;
   /** Schema JSON-LD. Acepta un objeto o array de objetos. */
   jsonLd?: object | object[] | undefined;
-  /** Clase extra para <body>, por si alguna página necesita override. */
-  bodyClass?: string | undefined;
   /** Imagen LCP de la página. Si se provee, se inyecta <link rel="preload" as="image">. */
   lcpImage?: ImageMetadata | undefined;
   /** Anchos del <Image> LCP; deben coincidir con los de la página. */
@@ -39,20 +33,18 @@ interface Props {
 const {
   title,
   description,
-  canonical = Astro.url.href,
-  ogImage,
   jsonLd,
-  bodyClass,
   lcpImage,
   lcpWidths,
   lcpSizes,
 } = Astro.props;
 
+const canonical = Astro.url.href;
 const siteOrigin = Astro.site?.origin ?? '';
 
-// Imagen OG por defecto: se genera en build a 1200×630 (formato JPEG, el más compatible
-// con WhatsApp/Facebook/X). Las páginas pueden pasar `ogImage` con una URL absoluta propia.
-const ogFallback = await getImage({
+// Imagen Open Graph: se genera en build a 1200×630 (formato JPEG, el más compatible
+// con las redes y apps de mensajería).
+const ogJpeg = await getImage({
   src: ogDefault,
   width: 1200,
   height: 630,
@@ -60,7 +52,7 @@ const ogFallback = await getImage({
   position: 'center',
   format: 'jpg',
 });
-const ogImageUrl = ogImage ?? new URL(ogFallback.src, siteOrigin).href;
+const ogImageUrl = new URL(ogJpeg.src, siteOrigin).href;
 
 // Preload del LCP: hay que generar las MISMAS variantes que el <Image> de la página,
 // o el navegador descarga una imagen de más (era el caso con `lcpImage.src`, el original).
@@ -134,7 +126,7 @@ const base = import.meta.env.BASE_URL;
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
   </head>
-  <body class:list={[bodyClass]}>
+  <body>
     <Header />
     <main>
       <slot />

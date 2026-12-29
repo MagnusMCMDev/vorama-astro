@@ -11,8 +11,7 @@
  *
  * MODO HUB — botón "Reserva" del header y CTAs genéricos:
  *   data-dialog="booking"
- *   data-service-type="californiano"   (opcional; si se omite muestra todos)
- *   → muestra primero el selector de duración.
+ *   → muestra primero los 3 tipos de masaje con sus duraciones.
  */
 import Dialog from '~/components/interactive/Dialog.astro';
 ---
@@ -361,7 +360,7 @@ import Dialog from '~/components/interactive/Dialog.astro';
 .bw-end__text { font-size: var(--vrm-font-size-sm); color: var(--vrm-color-text-muted); max-width: 36ch; line-height: var(--vrm-line-height-relaxed); margin: 0; }
 
 /* ── Utilidades ──────────────────────────────────────────────────────────── */
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border-width: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border-width: 0; }
 
 /* ── Hub compacto en móvil (≤480px) para que los 3 tipos quepan sin scroll ── */
 @media (max-width: 480px) {
@@ -400,7 +399,7 @@ import Dialog from '~/components/interactive/Dialog.astro';
 </style>
 
 <script>
-import type { ServiceId, ServiceType, MountOptions } from '~/lib/booking/types.ts';
+import type { ServiceId, MountOptions } from '~/lib/booking/types.ts';
 import { SITE_CONFIG } from '~/config/site';
 
 const dlg = document.getElementById('booking') as HTMLDialogElement | null;
@@ -420,12 +419,11 @@ document.addEventListener('click', (e) => {
   if (serviceId && durationMin) {
     lastOptions = { mode: 'direct', serviceId, durationMin };
   } else {
-    const serviceType = opener.dataset.serviceType as ServiceType | undefined;
-    lastOptions = { mode: 'hub', serviceType };
+    lastOptions = { mode: 'hub' };
   }
 }, true);
 
-// La librería de reservas (incluido Zod) se importa de forma diferida al abrir
+// La librería de reservas se importa de forma diferida al abrir
 // el diálogo, para no añadir ese JS al bundle de todas las páginas.
 dlg.addEventListener('vrm:dialog-open', async () => {
   try {
