@@ -75,7 +75,7 @@ const b = base.replace(/\/$/, '');
     </div>
 
     <!-- Block B: image LEFT / text RIGHT — Cuatro Manos -->
-    <div class="row row--reverse opcion">
+    <div class="row opcion">
       <figure class="row__media">
         <Image
           src={imgCuatroManos}
@@ -267,18 +267,15 @@ const b = base.replace(/\/$/, '');
   /* ── Responsive ──────────────────────────────────────────── */
   @media (max-width: 800px) {
     .row,
-    .row--reverse,
     .form-row {
       grid-template-columns: 1fr;
       gap: var(--vrm-space-lg);
     }
 
-    .row--reverse .row__media {
+    /* La foto, siempre encima de su texto: si alternan, dos fotos seguidas
+       quedan juntas y no se sabe de qué masaje es cada una. */
+    .row__media {
       order: -1;
-    }
-
-    .row + .row {
-      margin-top: var(--vrm-space-xl);
     }
   }
 </style>
