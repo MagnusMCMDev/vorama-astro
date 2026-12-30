@@ -5,7 +5,7 @@ import { SITE_CONFIG } from '~/config/site';
 import PageHeader from '~/components/sections/PageHeader.astro';
 import Section from '~/components/sections/Section.astro';
 
-import miguelRetrato from '~/assets/images/pages/miguel-sonrisa.webp';
+import miguelRetrato from '~/assets/images/pages/miguel-retrato.webp';
 import miguelTrabajo from '~/assets/images/pages/miguel-cliente.webp';
 import filosofia from '~/assets/images/pages/filosofia.webp';
 ---
@@ -22,7 +22,7 @@ import filosofia from '~/assets/images/pages/filosofia.webp';
       <figure class="bio-row__media">
         <Image
           src={miguelRetrato}
-          alt="Retrato de Miguel Cerdá, masajista californiano de Voramà Terapias."
+          alt="Miguel Cerdá dando un masaje californiano en el pie, al aire libre, en el Spiritual Dance Festival."
           class="bio-row__img"
           widths={[400, 600, 900]}
           sizes="(max-width: 800px) 100vw, 45vw"
@@ -32,14 +32,18 @@ import filosofia from '~/assets/images/pages/filosofia.webp';
       <div class="bio-row__text">
         <h2>¡Hola! Me llamo Miguel</h2>
         <p>
-          Empecé a estudiar quiromasaje en 2011, atraído por la idea de conectar con las personas a
-          través del cuerpo. Terminé en 2013 y me especialicé en masaje deportivo, neuromuscular y
-          miofascial, cyriax, puntos gatillo y drenaje linfático.
+          Mi trayectoria en el mundo del masaje comenzó en 2011, cuando decidí estudiar quiromasaje
+          impulsado por un profundo interés en conectar terapéuticamente con las personas a través
+          del cuerpo. Finalicé mis estudios de quiromasajista en 2013 y me especialicé en masaje
+          deportivo, masaje neuromuscular, miofascial, cyriax, liberación de puntos gatillo y
+          drenaje linfático. Este aprendizaje me brindó también una sólida base en anatomía
+          relacional y cadenas musculares.
         </p>
         <p>
-          Desde entonces, el masaje siempre me ha acompañado. En 2023 descubrí el californiano y
-          encontré mi manera de darlo: con calma, con presencia y como una forma de meditar en
-          movimiento.
+          A lo largo de estos años he colaborado con centros de terapias y eventos deportivos, y
+          durante más de una década he ofrecido masajes relajantes y descontracturantes a amigos,
+          conocidos y familiares. Con ellos fui descubriendo lo que más valoro de este oficio: el
+          clima humano y cercano que se crea en cada sesión.
         </p>
       </div>
     </div>
@@ -49,14 +53,19 @@ import filosofia from '~/assets/images/pages/filosofia.webp';
   <Section variant="muted" ariaLabel="Mi actividad actual">
     <div class="bio-row bio-row--reverse">
       <div class="bio-row__text">
-        <h2>Hoy, en {SITE_CONFIG.address.locality}</h2>
         <p>
-          Doy masajes en {SITE_CONFIG.address.venue} y lo combino con mi trabajo de ingeniero
-          informático.
+          En 2023 descubrí el masaje californiano, una técnica que revolucionó mi enfoque y me
+          permitió crear ese ambiente de presencia plena que tanto había buscado. Conectar con esta
+          técnica ha sido una experiencia transformadora, tanto para mí como para mis clientes. He
+          encontrado en el masaje californiano una forma de meditar en movimiento, ofreciendo a
+          cada persona un espacio donde puede reconectar profundamente con su cuerpo y sus
+          emociones. La respuesta ha sido muy positiva, con testimonios que hablan de experiencias
+          profundamente satisfactorias y transformadoras.
         </p>
         <p>
-          Cada sesión es un espacio tranquilo para que puedas parar, soltar tensiones y reconectar
-          con tu cuerpo.
+          Hoy compagino los masajes con otras actividades y recibo en {SITE_CONFIG.address.venue}, en
+          {SITE_CONFIG.address.locality}, a quienes buscan un viaje sensorial y un camino hacia la
+          reconexión personal, con todos los beneficios que este masaje puede proporcionar.
         </p>
         <div class="bio-row__cta">
           <button type="button" class="btn-cta" data-dialog="booking">
@@ -91,12 +100,20 @@ import filosofia from '~/assets/images/pages/filosofia.webp';
       <div class="bio-row__text">
         <h2>Filosofía y enfoque</h2>
         <p>
-          Para mí, cuerpo, mente y emociones van de la mano. Por eso trabajo con movimientos largos
-          y envolventes, atento a lo que cada persona necesita en ese momento.
+          Mi enfoque como masajista se basa en una filosofía de bienestar holístico, donde cuerpo,
+          mente y espíritu son aspectos inseparables que deben ser tratados en conjunto para
+          alcanzar un estado de equilibrio y salud integral. El masaje californiano, con su
+          capacidad para trabajar profundamente en las dimensiones física y emocional, se ha
+          convertido en la piedra angular de mi práctica.
         </p>
         <p>
-          Creo en el tacto consciente: unido a una buena técnica, relaja el cuerpo, ayuda a soltar
-          tensiones y te devuelve un rato de calma.
+          A través de esta técnica, busco ofrecer un espacio de calma y conexión, donde cada
+          persona pueda experimentar una presencia plena. Para mí, cada sesión es una oportunidad
+          de meditar en movimiento, creando un flujo continuo de energía que no solo relaja el
+          cuerpo, sino que también libera tensiones emocionales y promueve una mayor conciencia
+          corporal. Creo firmemente que el tacto consciente, combinado con una técnica adecuada,
+          tiene el poder de transformar vidas, ayudando a mis clientes a redescubrir su equilibrio
+          interior.
         </p>
       </div>
     </div>
