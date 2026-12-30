@@ -1,6 +1,6 @@
 # Inventario de componentes
 
-> Estado real a 2026-12-25. Las props están documentadas en el `interface Props` de cada archivo: es la fuente de verdad.
+> Estado real a 2026-12-30. Las props están documentadas en el `interface Props` de cada archivo: es la fuente de verdad.
 
 | Componente | Qué hace | Usado en |
 |---|---|---|
@@ -17,7 +17,9 @@
 | `AccordionFAQ` | Preguntas con `<details>` | faqs, sobre el masaje |
 | `MapEmbed` | Mapa que solo se carga al pulsar | contacto |
 | `LegalContent` | Texto legal desde Markdown | 3 páginas legales |
-| **interactive/** `Dialog` | `<dialog>` accesible; se abre con `data-dialog="id"` | BookingDialog |
+| `LegalText` | Tipografía de los textos legales | LegalContent, LegalDialog |
+| **interactive/** `Dialog` | `<dialog>` accesible; se abre con `data-dialog="id"` | BookingDialog, LegalDialog |
+| `LegalDialog` | Ventana que muestra los textos legales sin salir de la página; intercepta los enlaces a ellos | BaseLayout |
 | `ContactForm` | Formulario de contacto y de vale regalo (`variant`) | contacto, regala |
 | **booking/** `BookingDialog` | Diálogo y estilos del widget de reservas | BaseLayout |
 
