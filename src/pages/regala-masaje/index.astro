@@ -7,9 +7,9 @@ import Reviews from '~/components/sections/Reviews.astro';
 import ContactForm from '~/components/interactive/ContactForm.astro';
 
 import camillaVelas from '~/assets/images/pages/camilla-velas.webp';
-import imgRelajante1 from '~/assets/images/pages/relajante-1.webp';
-import img4manosParav from '~/assets/images/pages/4manos-paravertebrales.webp';
-import imgParaDos4 from '~/assets/images/pages/parados-4.webp';
+import imgIndividual from '~/assets/images/pages/miguel-cuello.webp';
+import imgCuatroManos from '~/assets/images/pages/cuatro-manos-toalla.webp';
+import imgParaDos from '~/assets/images/pages/pareja-mirada.webp';
 
 const base = import.meta.env.BASE_URL;
 const b = base.replace(/\/$/, '');
@@ -65,8 +65,8 @@ const b = base.replace(/\/$/, '');
       </div>
       <figure class="row__media">
         <Image
-          src={imgRelajante1}
-          alt="Manos del terapeuta haciendo un Masaje Californiano sobre omoplato y hombro."
+          src={imgIndividual}
+          alt="Miguel deslizando las manos por los hombros y la nuca de una clienta tumbada boca abajo."
           widths={[400, 600, 900]}
           sizes="(max-width: 800px) 100vw, 45vw"
         />
@@ -77,8 +77,8 @@ const b = base.replace(/\/$/, '');
     <div class="row row--reverse opcion">
       <figure class="row__media">
         <Image
-          src={img4manosParav}
-          alt="Pase largo por paravertebrales de forma cruzada en un masaje a cuatro manos boca arriba. Cada masajista pasa por la espalda de forma cruzada a lo largo de los paravertebrales."
+          src={imgCuatroManos}
+          alt="Las cuatro manos de dos terapeutas apoyadas a la vez sobre la espalda cubierta de una clienta."
           widths={[400, 600, 900]}
           sizes="(max-width: 800px) 100vw, 45vw"
         />
@@ -115,8 +115,8 @@ const b = base.replace(/\/$/, '');
       </div>
       <figure class="row__media">
         <Image
-          src={imgParaDos4}
-          alt="Una pareja frente el mar estirados sobre dos camillas de masaje californiano. Están sonriendo tras recibir un masaje en pareja."
+          src={imgParaDos}
+          alt="Una pareja mirándose desde sus camillas de masaje, bajo una pérgola frente al mar."
           widths={[400, 600, 900]}
           sizes="(max-width: 800px) 100vw, 45vw"
         />

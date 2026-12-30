@@ -8,25 +8,24 @@ import ImageCarousel from '~/components/sections/ImageCarousel.astro';
 import ReservaCard from '~/components/sections/ReservaCard.astro';
 import CardCTA from '~/components/sections/CardCTA.astro';
 
-import img4m1 from '~/assets/images/pages/4manos-1.webp';
-import img4m2 from '~/assets/images/pages/4manos-2.webp';
-import img4m3 from '~/assets/images/pages/4manos-3.webp';
-import img4m4 from '~/assets/images/pages/4manos-4.webp';
-import img4m5 from '~/assets/images/pages/4manos-5.webp';
-import img4mParav from '~/assets/images/pages/4manos-paravertebrales.webp';
+import imgPecho from '~/assets/images/pages/cuatro-manos-pecho.webp';
+import imgEspalda from '~/assets/images/pages/cuatro-manos-espalda.webp';
+import imgGemelos from '~/assets/images/pages/cuatro-manos-gemelos.webp';
+import imgPiernas from '~/assets/images/pages/cuatro-manos-pies.webp';
+import imgReserva60 from '~/assets/images/pages/cuatro-manos-paralelo-tarjeta.webp';
+import imgReserva90 from '~/assets/images/pages/cuatro-manos-piernas-tarjeta.webp';
 
-import imgAnabel from '~/assets/images/pages/anabel-2.webp';
+import imgMiguelAnabel from '~/assets/images/pages/miguel-y-anabel.webp';
 
-import imgCtaCalifo from '~/assets/images/pages/relajante-1.webp';
-import imgCtaPareja from '~/assets/images/pages/parados-arena.webp';
+import imgCtaCalifo from '~/assets/images/pages/masaje-omoplato.webp';
+import imgCtaPareja from '~/assets/images/pages/pareja-espalda.webp';
 import imgCtaVale from '~/assets/images/pages/regalo-corazon.webp';
 
 const carousel = [
-  { src: img4m1, alt: 'Pase largo por hombros, nuca y paravertebrales en un masaje a cuatro manos boca abajo.' },
-  { src: img4m2, alt: 'Dos masajistas haciendo un masaje a cuatro manos en la palma de los pies. Cada terapeuta hace un masaje en un pie.' },
-  { src: img4m3, alt: 'Pase circular por el vientre en un masaje a cuatro manos boca arriba. Los masajistas se coordinan con las cuatro manos para hacer un masaje circular alrededor del ombligo.' },
-  { src: img4m4, alt: 'Pase largo en un masaje a cuatro manos boca abajo de forma cruzada. Cada masajista hace un pase largo en un lado de la camilla de forma opuesta.' },
-  { src: img4m5, alt: 'Pase largo boca arriba en un masaje a cuatro manos donde los masajistas empiezan en crestas iliacas anterosuperiores, pasando por vientre y finalizando en pectorales y hombros.' },
+  { src: imgPecho, alt: 'Miguel y Anabel dando un masaje a cuatro manos a una clienta tumbada boca arriba, uno a cada lado de la camilla.' },
+  { src: imgEspalda, alt: 'Las cuatro manos de dos terapeutas sobre la parte alta de la espalda y las cervicales en un masaje a cuatro manos.' },
+  { src: imgGemelos, alt: 'Anabel y Miguel trabajando a la vez las piernas de una misma persona en un masaje a cuatro manos.' },
+  { src: imgPiernas, alt: 'Anabel y Miguel masajeando a la vez los dos pies de una misma persona en un masaje a cuatro manos.' },
 ];
 
 const base = import.meta.env.BASE_URL;
@@ -95,16 +94,16 @@ const jsonLd = {
     <h2 class="section-heading">Reserva tu sesión</h2>
     <div class="reserva-grid">
       <ReservaCard
-        image={img4m1}
-        imageAlt="Pase largo por hombros, nuca y paravertebrales en un masaje a cuatro manos boca abajo."
+        image={imgReserva60}
+        imageAlt="Una mano de cada terapeuta deslizándose en paralelo por la espalda en un masaje a cuatro manos."
         duration="60 minutos"
         price="100€"
         serviceId="cuatro-manos-60"
         durationMin={60}
       />
       <ReservaCard
-        image={img4mParav}
-        imageAlt="Pase largo por paravertebrales de forma cruzada en un masaje a cuatro manos boca arriba."
+        image={imgReserva90}
+        imageAlt="Anabel y Miguel deslizando las manos a la vez por las dos piernas en un masaje a cuatro manos."
         duration="90 minutos"
         price="130€"
         serviceId="cuatro-manos-90"
@@ -117,7 +116,7 @@ const jsonLd = {
   <Section variant="muted" ariaLabel="Colaboración con Anabel">
     <div class="anabel">
       <figure class="anabel__media">
-        <Image src={imgAnabel} alt="Anabel, socia de masaje a cuatro manos haciendo un masaje californiano en un domo." widths={[400, 600]} sizes="(max-width: 800px) 100vw, 40vw" />
+        <Image src={imgMiguelAnabel} alt="Anabel y Miguel, los dos terapeutas del masaje a cuatro manos y el masaje en pareja." widths={[400, 600, 1000]} sizes="(max-width: 800px) 100vw, 40vw" />
       </figure>
       <div class="anabel__text">
         <h3>Colaboración con Anabel: una sinergia de talento</h3>
@@ -157,14 +156,14 @@ const jsonLd = {
         description="Nuestra propuesta individual por excelencia. Disfruta de un masaje californiano de 90 o 120 minutos. Todo un viaje de sensaciones."
         cta={{ label: 'Quiero probar este masaje', href: `${b}/masaje-californiano-relajante/` }}
         image={imgCtaCalifo}
-        imageAlt="Manos del terapeuta haciendo un Masaje Californiano sobre omoplato y hombro."
+        imageAlt="Mano deslizándose alrededor del omoplato en un masaje californiano."
       />
       <CardCTA
         title="Masaje en Pareja"
         description="Comparte un momento de bienestar y calma con un ser querido. Cada terapeuta se dedicará a uno de los miembros de la pareja."
         cta={{ label: 'Quiero probar este masaje', href: `${b}/masaje-californiano-para-dos/` }}
         image={imgCtaPareja}
-        imageAlt="Dos camillas de Masaje Californiano sobre la arena frente el mar, preparadas para un masaje en pareja."
+        imageAlt="Masaje en pareja: Anabel y Miguel hacen a la vez un pase largo por la espalda de dos personas."
       />
       <CardCTA
         title="Vale Regalo Masaje"
@@ -186,7 +185,9 @@ const jsonLd = {
   }
 
   .carousel-wrap {
-    max-width: 1024px;
+    /* Fotos 4:3 con varias personas: en 16:10 se cortarían cabezas o manos. */
+    --carousel-ratio: 4 / 3;
+    max-width: 860px;
     margin: 0 auto var(--vrm-space-xl);
   }
 

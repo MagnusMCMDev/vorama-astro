@@ -7,26 +7,29 @@ import ImageCarousel from '~/components/sections/ImageCarousel.astro';
 import ReservaCard from '~/components/sections/ReservaCard.astro';
 import CardCTA from '~/components/sections/CardCTA.astro';
 
-import imgNuca from '~/assets/images/pages/relajante-3.webp';
+import imgLampara from '~/assets/images/pages/relajante-lampara.webp';
+import imgNuca from '~/assets/images/pages/miguel-nuca.webp';
 import imgPie from '~/assets/images/pages/relajante-2.webp';
-import imgParavertebrales from '~/assets/images/pages/filosofia.webp';
-import imgOmoplato from '~/assets/images/pages/relajante-1.webp';
-import imgCaderaLumbar from '~/assets/images/pages/relajante-4.webp';
-import imgCodoEspalda from '~/assets/images/pages/miguel-trabajo.webp';
+import imgPierna from '~/assets/images/pages/miguel-rodilla.webp';
+import imgCervicales from '~/assets/images/pages/relajante-3.webp';
+import imgAntebrazo from '~/assets/images/pages/tecnicas.webp';
+import imgEspalda from '~/assets/images/pages/relajante-espalda.webp';
+import imgBrazo from '~/assets/images/pages/miguel-brazo.webp';
 
-import imgCta4Manos from '~/assets/images/pages/4manos-paravertebrales.webp';
-import imgCtaPareja from '~/assets/images/pages/faqs.webp';
+import imgCta4Manos from '~/assets/images/pages/cuatro-manos-saludo.webp';
+import imgCtaPareja from '~/assets/images/pages/pareja-hombros.webp';
 import imgCtaVale from '~/assets/images/pages/regalo-camilla.webp';
 
 const base = import.meta.env.BASE_URL;
 const b = base.replace(/\/$/, '');
 
 const carousel = [
-  { src: imgNuca, alt: 'Pase de masaje californiano sobre nuca. Una mano abraza la nuca desplazándose lentamente por toda la zona cervical de forma profunda y envolvente.' },
+  { src: imgLampara, alt: 'Miguel dando un masaje californiano en la espalda, junto a una lámpara de luz cálida.' },
+  { src: imgNuca, alt: 'Miguel dando un masaje californiano en la nuca y los hombros a una clienta tumbada boca abajo.' },
   { src: imgPie, alt: 'Masaje Californiano en pie. Los pulgares se deslizan sobre la planta del pie ejecutando movimientos envolventes y relajantes.' },
-  { src: imgParavertebrales, alt: 'Manos haciendo un Masaje Californiano sobre los paravertebrales. Los dedos pulgares presionan los paravertebrales a lo largo de la espalda desde las lumbares hasta las cervicales.' },
-  { src: imgOmoplato, alt: 'Manos del terapeuta haciendo un Masaje Californiano sobre omoplato y hombro.' },
-  { src: imgCaderaLumbar, alt: 'Pase de masaje californiano sobre cadera y lumbares. Las manos se desplazan longitudinalmente sobre estas zonas de forma cruzada.' },
+  { src: imgPierna, alt: 'Miguel movilizando la pierna de un cliente durante un masaje californiano individual.' },
+  { src: imgCervicales, alt: 'Pase de masaje californiano sobre nuca. Una mano abraza la nuca desplazándose lentamente por toda la zona cervical de forma profunda y envolvente.' },
+  { src: imgAntebrazo, alt: 'Movimiento de masaje californiano: con un brazo sostiene la pierna y con el otro desliza el antebrazo por la espalda.' },
 ];
 
 const jsonLd = {
@@ -95,16 +98,16 @@ const jsonLd = {
     <h2 class="section-heading">Reserva tu sesión</h2>
     <div class="reserva-grid">
       <ReservaCard
-        image={imgParavertebrales}
-        imageAlt="Manos haciendo un Masaje Californiano sobre los paravertebrales."
+        image={imgEspalda}
+        imageAlt="Manos deslizándose por la parte alta de la espalda en un masaje californiano."
         duration="90 minutos"
         price="60€"
         serviceId="californiano-90"
         durationMin={90}
       />
       <ReservaCard
-        image={imgCodoEspalda}
-        imageAlt="Terapeuta deslizando el codo y el antebrazo sobre omoplato, nuca y hombro en un lado de la espalda."
+        image={imgBrazo}
+        imageAlt="Miguel trabajando el brazo de una clienta tumbada boca arriba durante un masaje californiano."
         duration="120 minutos"
         price="80€"
         serviceId="californiano-120"
@@ -122,14 +125,14 @@ const jsonLd = {
         description="Prueba la sensación intensificada y envolvente que aporta el masaje de dos terapeutas sincronizados."
         cta={{ label: 'Quiero probar este masaje', href: `${b}/masaje-californiano-cuatro-manos/` }}
         image={imgCta4Manos}
-        imageAlt="Pase largo por paravertebrales de forma cruzada en un masaje a cuatro manos boca arriba."
+        imageAlt="Las cuatro manos de dos terapeutas al inicio de un masaje a cuatro manos, sobre la espalda cubierta con una sábana."
       />
       <CardCTA
         title="Masaje en Pareja"
         description="Comparte un momento de bienestar y calma con un ser querido. Cada terapeuta se dedicará a uno de los miembros de la pareja."
         cta={{ label: 'Quiero probar este masaje', href: `${b}/masaje-californiano-para-dos/` }}
         image={imgCtaPareja}
-        imageAlt="Dos camillas de masaje californiano frente el mar preparadas para un masaje en pareja."
+        imageAlt="Masaje en pareja: Anabel y Miguel trabajan a la vez los hombros de dos personas, cada una en su camilla."
       />
       <CardCTA
         title="Vale Regalo Masaje"
@@ -151,7 +154,9 @@ const jsonLd = {
   }
 
   .carousel-wrap {
-    max-width: 1024px;
+    /* Fotos 4:3: en 16:10 se cortarían cabezas o manos. */
+    --carousel-ratio: 4 / 3;
+    max-width: 860px;
     margin: 0 auto var(--vrm-space-xl);
   }
 
