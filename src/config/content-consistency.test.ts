@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import services from '../content/booking/services.json';
 import rules from '../content/booking/availability-rules.json';
+import faqs from '../content/faqs/faqs.json';
 import { SITE_CONFIG } from './site.ts';
 
 // Los precios y el horario están escritos en varios sitios. Si se cambia uno y se olvida otro,
@@ -11,6 +12,21 @@ const sources = import.meta.glob(
 ) as Record<string, string>;
 
 describe('coherencia de los datos del negocio', () => {
+  it('ninguna página anuncia masajes en la ubicación anterior', () => {
+    // Menciones correctas: dónde estudió Miguel y el aviso de que ya no atiende allí.
+    const allowed = [/en 2013 en Barcelona/, /Ya no atiendo en Barcelona/];
+    const texts = [...Object.entries(sources), ['faqs.json', JSON.stringify(faqs)], ['site.ts', JSON.stringify(SITE_CONFIG)]];
+    const found = texts.filter(([, text]) => /barcelona/i.test(allowed.reduce((t, ok) => t.replace(ok, ''), text!)));
+    expect(found.map(([file]) => file)).toEqual([]);
+  });
+
+  it('la descripción y la FAQ dicen la misma dirección que site.ts', () => {
+    const { venue, street, locality } = SITE_CONFIG.address;
+    const answer = faqs.find((f) => f.id === 'pareja-3')!.answer;
+    for (const part of [venue, street, locality]) expect(answer).toContain(part);
+    expect(SITE_CONFIG.description).toContain(locality);
+  });
+
   it('cada «N min — P€» publicado existe en services.json', () => {
     const valid = new Set(services.map((s) => `${s.durationMin}-${s.priceEur}`));
     const found = Object.entries(sources).flatMap(([file, text]) =>

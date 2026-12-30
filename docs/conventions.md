@@ -232,7 +232,7 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 ---
 <BaseLayout
   title="Masaje Californiano Relajante"
-  description="Sesión individual de 75 min de relajación profunda en Barcelona. Reserva online."
+  description="Sesión individual de 75 min de relajación profunda en Llorenç del Penedès. Reserva online."
   jsonLd={serviceSchema}
 >
   <!-- contenido -->

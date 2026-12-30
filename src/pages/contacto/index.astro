@@ -6,11 +6,13 @@ import IconBox from '~/components/sections/IconBox.astro';
 import ContactForm from '~/components/interactive/ContactForm.astro';
 import MapEmbed from '~/components/sections/MapEmbed.astro';
 import { SITE_CONFIG } from '~/config/site';
+
+const { address } = SITE_CONFIG;
 ---
 
 <BaseLayout
   title="Contacto — Voramà Terapias"
-  description="Contacta con Voramà Terapias para reservar tu masaje californiano en Barcelona. Por email, Instagram o con el formulario de contacto."
+  description={`Contacta con Voramà Terapias para reservar tu masaje californiano en ${address.locality}. Por email, Instagram o con el formulario de contacto.`}
 >
   <PageHeader title="Contacto" />
 
@@ -45,28 +47,23 @@ import { SITE_CONFIG } from '~/config/site';
     </div>
   </Section>
 
-  <!-- ── Mapas / ubicaciones ──────────────────────────────────── -->
-  <Section variant="default" ariaLabel="Ubicaciones">
-    <h2 style="text-align:center; margin-bottom: var(--vrm-space-xl)">Mis ubicaciones:</h2>
-    <div class="locations">
-      <article class="location">
-        <h3 class="location__title">Masaje Californiano | Voramà</h3>
-        <address class="location__address">
-          Carrer de Sant Antoni Maria Claret, 51, local 3 Despacho 3<br />
-          Gracia, 08025 Barcelona
-        </address>
-        <MapEmbed query="Carrer de Sant Antoni Maria Claret 51, Barcelona" title="Voramà — Sant Antoni Maria Claret 51" />
-      </article>
-
-      <article class="location">
-        <h3 class="location__title">Més Millor</h3>
-        <address class="location__address">
-          C/ de Felip II, 23, entr 4<br />
-          San Andrés de Palomar, 08027 Barcelona
-        </address>
-        <MapEmbed query="C/ de Felip II, 23, Barcelona" title="Més Millor — Felip II 23" />
-      </article>
-    </div>
+  <!-- ── Dónde ───────────────────────────────────────────────── -->
+  <Section variant="default" ariaLabel="Dónde estoy">
+    <h2 style="text-align:center; margin-bottom: var(--vrm-space-xl)">Dónde estoy:</h2>
+    <article class="location">
+      <h3 class="location__title">{address.venue}</h3>
+      <address class="location__address">
+        {address.street}<br />
+        {address.postalCode} {address.locality} ({address.province})
+      </address>
+      <p class="location__note">
+        Ahora mismo es el único lugar donde ofrezco masajes. Ya no atiendo en Barcelona.
+      </p>
+      <MapEmbed
+        query={`${address.venue}, ${address.street}, ${address.postalCode} ${address.locality}`}
+        title={`${address.venue}, ${address.locality}`}
+      />
+    </article>
   </Section>
 </BaseLayout>
 
@@ -84,17 +81,10 @@ import { SITE_CONFIG } from '~/config/site';
     margin-inline: auto;
   }
 
-  .locations {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--vrm-space-xl);
-
-    @media (max-width: 800px) {
-      grid-template-columns: 1fr;
-    }
-  }
-
   .location {
+    max-width: 720px;
+    margin-inline: auto;
+    text-align: center;
     display: flex;
     flex-direction: column;
     gap: var(--vrm-space-md);
@@ -109,11 +99,10 @@ import { SITE_CONFIG } from '~/config/site';
     font-style: normal;
     line-height: var(--vrm-line-height-relaxed);
     margin: 0;
-
-    & a {
-      color: var(--vrm-color-primary);
-      font-weight: var(--vrm-font-weight-semibold);
-    }
   }
 
+  .location__note {
+    margin: 0;
+    font-weight: var(--vrm-font-weight-semibold);
+  }
 </style>

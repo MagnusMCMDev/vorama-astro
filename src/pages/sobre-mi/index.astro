@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '~/config/site';
 import PageHeader from '~/components/sections/PageHeader.astro';
 import Section from '~/components/sections/Section.astro';
 
@@ -11,7 +12,7 @@ import filosofia from '~/assets/images/pages/filosofia.webp';
 
 <BaseLayout
   title="Sobre mí — Miguel Cerdá | Voramà Terapias"
-  description="Miguel Cerdá, masajista californiano en Barcelona. Más de una década de experiencia en quiromasaje y bienestar holístico."
+  description={`Miguel Cerdá, masajista californiano en ${SITE_CONFIG.address.locality}. Más de una década de experiencia en quiromasaje y bienestar holístico.`}
 >
   <PageHeader title="Sobre mí" />
 

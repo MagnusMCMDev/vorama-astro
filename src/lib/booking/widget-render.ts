@@ -10,6 +10,7 @@ import { formatSlot } from './availability.ts';
 import type { Slot } from './types.ts';
 import { MAX_LENGTH, type CustomerErrors } from './validation.ts';
 import servicesData from '../../content/booking/services.json';
+import { SITE_CONFIG } from '../../config/site.ts';
 
 // ── Catálogo ─────────────────────────────────────────────────────────────────
 
@@ -357,6 +358,7 @@ export function renderForm(slot: Slot, form: FormState): string {
 export function renderSummary(slot: Slot, form: FormState, isSubmitting: boolean): string {
   const { date, time } = formatSlot(slot.startISO);
   const svc = getService(slot.serviceId);
+  const { venue, street, locality, province } = SITE_CONFIG.address;
   return `
     <div class="bw-summary">
       <h3 class="bw-summary__title">Confirma tu solicitud</h3>
@@ -365,6 +367,7 @@ export function renderSummary(slot: Slot, form: FormState, isSubmitting: boolean
         <div class="bw-summary__row"><dt>Precio</dt><dd>${svc?.priceEur ?? ''}€ (pago en consulta)</dd></div>
         <div class="bw-summary__row"><dt>Fecha</dt><dd>${esc(date)}</dd></div>
         <div class="bw-summary__row"><dt>Hora</dt><dd>${esc(time)}</dd></div>
+        <div class="bw-summary__row"><dt>Lugar</dt><dd>${esc(`${venue}, ${street}, ${locality} (${province})`)}</dd></div>
         <div class="bw-summary__row"><dt>Nombre</dt><dd>${esc(form.name)}</dd></div>
         <div class="bw-summary__row"><dt>Email</dt><dd>${esc(form.email)}</dd></div>
         <div class="bw-summary__row"><dt>Teléfono</dt><dd>${esc(form.phone)}</dd></div>

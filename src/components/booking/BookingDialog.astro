@@ -14,9 +14,15 @@
  *   → muestra primero los 3 tipos de masaje con sus duraciones.
  */
 import Dialog from '~/components/interactive/Dialog.astro';
+import { SITE_CONFIG } from '~/config/site';
+
+const { address } = SITE_CONFIG;
 ---
 
 <Dialog id="booking" title="Reservar sesión">
+  <p class="bw-place">
+    Las sesiones son en <strong>{address.locality} ({address.province})</strong>, en {address.venue}.
+  </p>
   <div id="bw-mount" class="bw-mount" aria-live="polite"></div>
 </Dialog>
 
@@ -24,6 +30,15 @@ import Dialog from '~/components/interactive/Dialog.astro';
 /* ── Variables locales del widget ───────────────────────────────────────── */
 .bw-mount {
   min-height: 200px;
+}
+
+/* ── Lugar de las sesiones (visible en todos los pasos) ─────────────────── */
+.bw-place {
+  margin: 0 0 var(--vrm-space-md);
+  padding: var(--vrm-space-sm) var(--vrm-space-md);
+  background: var(--vrm-color-bg-subtle);
+  border-radius: var(--vrm-radius-md);
+  font-size: var(--vrm-font-size-sm);
 }
 
 /* ── Paso 0: hub completo (3 tipos) ─────────────────────────────────────── */

@@ -93,9 +93,9 @@ const year = new Date().getFullYear();
     <div class="site-footer__contact">
       <h3 class="site-footer__nav-title">Ubicación</h3>
       <address class="site-footer__address">
-        <p>{SITE_CONFIG.name}</p>
+        <p>{SITE_CONFIG.address.venue}</p>
         <p>{SITE_CONFIG.address.street}</p>
-        <p>{SITE_CONFIG.address.locality}, {SITE_CONFIG.address.postalCode}</p>
+        <p>{SITE_CONFIG.address.postalCode} {SITE_CONFIG.address.locality} ({SITE_CONFIG.address.province})</p>
       </address>
       <a href={`mailto:${SITE_CONFIG.email}`} class="site-footer__email">
         {SITE_CONFIG.email}
@@ -107,7 +107,7 @@ const year = new Date().getFullYear();
   <!-- Línea inferior -->
   <div class="site-footer__bottom">
     <p class="site-footer__copy">
-      &copy; {year} {SITE_CONFIG.name} — Masaje Californiano Barcelona
+      &copy; {year} {SITE_CONFIG.name} — Masaje Californiano en {SITE_CONFIG.address.locality}
     </p>
     <ul class="site-footer__legal">
       <li><a class="site-footer__legal-link" href={`${b}/politica-de-privacidad/`}>Política de Privacidad</a></li>

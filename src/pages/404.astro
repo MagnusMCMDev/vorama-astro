@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '~/config/site';
 import PageHeader from '~/components/sections/PageHeader.astro';
 import Section from '~/components/sections/Section.astro';
 
@@ -15,7 +16,7 @@ const links = [
 
 <BaseLayout
   title="Página no encontrada — Voramà Terapias"
-  description="La página que buscas no existe o ha cambiado de dirección. Vuelve al inicio o descubre nuestros masajes californianos en Barcelona."
+  description={`La página que buscas no existe o ha cambiado de dirección. Vuelve al inicio o descubre nuestros masajes californianos en ${SITE_CONFIG.address.locality}.`}
 >
   <PageHeader title="Página no encontrada" lead="La dirección que buscas no existe o ha cambiado." />
   <Section variant="default" ariaLabel="Enlaces útiles">

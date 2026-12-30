@@ -1,7 +1,7 @@
 # Voramà Terapias — Sitio web (Astro)
 
 Sitio estático del centro de masaje californiano **Voramà Terapias**
-(Barcelona): servicios, formación, regalo de sesiones, contacto y un sistema de
+(Llorenç del Penedès, Tarragona): servicios, formación, regalo de sesiones, contacto y un sistema de
 **reservas propio** (lee la disponibilidad de Google Calendar y envía la
 solicitud por email con Web3Forms — sin backend).
 

@@ -8,19 +8,24 @@ export const SITE_CONFIG = {
   name: 'Voramà Terapias',
   url: 'https://vorama.es',
   description:
-    'Centro de masaje californiano en Barcelona. Sesiones individuales, a cuatro manos, en pareja y para eventos corporativos.',
+    'Masaje californiano en Llorenç del Penedès (Tarragona). Sesiones individuales, a cuatro manos, en pareja y para eventos corporativos.',
   // Sin teléfono público desde 2026-12: el contacto es por email y formulario.
   email: 'vorama.terapias@gmail.com',
+  // Único sitio donde se dan masajes (provisional, desde 2026-12-30). Las páginas, el pie, el mapa
+  // y las reservas lo leen de aquí. Al cambiarlo, revisar también `description` (arriba), `geo`
+  // (abajo) y la respuesta `pareja-3` de faqs.json: hay un test que avisa si no coinciden.
   address: {
-    street: 'Carrer de Sant Antoni Maria Claret, 51, local 3 Despacho 3',
-    locality: 'Barcelona',
+    venue: 'Samata Yoga Studio',
+    street: 'Carrer de Pompeu Fabra, 38, bajos',
+    locality: 'Llorenç del Penedès',
+    province: 'Tarragona',
     region: 'Cataluña',
-    postalCode: '08025',
+    postalCode: '43712',
     country: 'ES',
   },
   geo: {
-    latitude: 41.4095,
-    longitude: 2.1754,
+    latitude: 41.28224,
+    longitude: 1.55311,
   },
   /**
    * Horario de atención publicado en los datos estructurados.
