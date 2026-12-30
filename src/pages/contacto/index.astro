@@ -56,9 +56,6 @@ const { address } = SITE_CONFIG;
         {address.street}<br />
         {address.postalCode} {address.locality} ({address.province})
       </address>
-      <p class="location__note">
-        Ahora mismo es el único lugar donde ofrezco masajes. Ya no atiendo en Barcelona.
-      </p>
       <MapEmbed
         query={`${address.venue}, ${address.street}, ${address.postalCode} ${address.locality}`}
         title={`${address.venue}, ${address.locality}`}
@@ -99,10 +96,5 @@ const { address } = SITE_CONFIG;
     font-style: normal;
     line-height: var(--vrm-line-height-relaxed);
     margin: 0;
-  }
-
-  .location__note {
-    margin: 0;
-    font-weight: var(--vrm-font-weight-semibold);
   }
 </style>
