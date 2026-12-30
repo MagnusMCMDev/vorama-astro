@@ -19,7 +19,8 @@ const { title, description, cta, image, imageAlt } = Astro.props;
     alt={imageAlt}
     class="card-cta__bg"
     loading="lazy"
-    widths={[480, 768]}
+    widths={[480, 768, 1080]}
+    quality={70}
     sizes="(max-width: 600px) 100vw, 33vw"
   />
   <div class="card-cta__overlay" aria-hidden="true"></div>

@@ -36,7 +36,8 @@ const { images, id } = Astro.props;
           alt={img.alt}
           class="carousel__img"
           loading={i === 0 ? 'eager' : 'lazy'}
-          widths={[480, 800, 1200]}
+          widths={[480, 800, 1040, 1400]}
+          quality={70}
           sizes="(max-width: 600px) 100vw, (max-width: 1024px) 80vw, 60vw"
         />
       </figure>
@@ -94,7 +95,8 @@ const { images, id } = Astro.props;
     flex: 0 0 100%;
     scroll-snap-align: start;
     margin: 0;
-    aspect-ratio: 16 / 10;
+    /* La página puede cambiar la proporción con --carousel-ratio. */
+    aspect-ratio: var(--carousel-ratio, 16 / 10);
     overflow: hidden;
   }
 
