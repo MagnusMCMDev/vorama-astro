@@ -35,7 +35,9 @@ import LegalText from '~/components/sections/LegalText.astro';
     const cached = loaded.get(path);
     if (cached) return cached;
 
-    const res = await fetch(path);
+    // `no-cache`: pregunta siempre si hay versión nueva. GitHub Pages deja reutilizar la copia
+    // guardada 10 minutos y, recién publicado un cambio, podía ser la página anterior.
+    const res = await fetch(path, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const page = new DOMParser().parseFromString(await res.text(), 'text/html');
     // La página trae también su propia ventana vacía: el texto es el de <main>.
