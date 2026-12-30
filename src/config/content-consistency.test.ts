@@ -13,10 +13,8 @@ const sources = import.meta.glob(
 
 describe('coherencia de los datos del negocio', () => {
   it('ninguna página anuncia masajes en la ubicación anterior', () => {
-    // Menciones correctas: dónde estudió Miguel y el aviso de que ya no atiende allí.
-    const allowed = [/en 2013 en Barcelona/, /Ya no atiendo en Barcelona/];
     const texts = [...Object.entries(sources), ['faqs.json', JSON.stringify(faqs)], ['site.ts', JSON.stringify(SITE_CONFIG)]];
-    const found = texts.filter(([, text]) => /barcelona/i.test(allowed.reduce((t, ok) => t.replace(ok, ''), text!)));
+    const found = texts.filter(([, text]) => /barcelona/i.test(text!));
     expect(found.map(([file]) => file)).toEqual([]);
   });
 
