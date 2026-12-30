@@ -11,6 +11,7 @@ import Footer from '~/components/layout/Footer.astro';
 import BackToTop from '~/components/layout/BackToTop.astro';
 // Diálogos interactivos — disponibles en todas las páginas
 import BookingDialog from '~/components/booking/BookingDialog.astro';
+import LegalDialog from '~/components/interactive/LegalDialog.astro';
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import ogDefault from '~/assets/images/pages/og-default.webp';
@@ -135,5 +136,6 @@ const base = import.meta.env.BASE_URL;
     <BackToTop />
     <!-- ── Diálogos globales ────────────────────────────────── -->
     <BookingDialog />
+    <LegalDialog />
   </body>
 </html>

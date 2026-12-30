@@ -1,0 +1,99 @@
+---
+/**
+ * LegalDialog — ventana para leer los textos legales sin salir de la página.
+ * Incluir una sola vez en BaseLayout.astro.
+ *
+ * Los enlaces siguen apuntando a las páginas legales, que existen para buscadores,
+ * enlaces directos y navegadores sin JavaScript. Aquí se intercepta el clic normal en
+ * cualquiera de ellos (pie, formularios, reservas…) y se muestra el texto de esa página,
+ * que se descarga en ese momento para no repetirlo en el HTML de toda la web.
+ */
+import Dialog from './Dialog.astro';
+import LegalText from '~/components/sections/LegalText.astro';
+---
+
+<Dialog id="legal" title="Información legal">
+  <LegalText />
+</Dialog>
+
+<script>
+  const base = import.meta.env.BASE_URL;
+  const titles: Record<string, string> = {
+    [`${base}politica-de-privacidad/`]: 'Política de Privacidad',
+    [`${base}politica-de-cookies/`]: 'Política de Cookies',
+    [`${base}aviso-legal/`]: 'Aviso Legal',
+  };
+
+  const dlg = document.querySelector<HTMLDialogElement>('dialog#legal')!;
+  const heading = dlg.querySelector<HTMLElement>('#legal-title')!;
+  const text = dlg.querySelector<HTMLElement>('[data-legal-text]')!;
+
+  const loaded = new Map<string, string>();
+  let current = '';
+
+  async function load(path: string): Promise<string> {
+    const cached = loaded.get(path);
+    if (cached) return cached;
+
+    const res = await fetch(path);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const page = new DOMParser().parseFromString(await res.text(), 'text/html');
+    // La página trae también su propia ventana vacía: el texto es el de <main>.
+    const source = page.querySelector('main [data-legal-text]');
+    if (!source?.textContent?.trim()) throw new Error('la página no trae el texto');
+
+    // Los enlaces a otras webs se abren aparte: esta no se pierde.
+    source.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach((a) => {
+      a.target = '_blank';
+      a.rel = 'noopener';
+    });
+    loaded.set(path, source.innerHTML);
+    return source.innerHTML;
+  }
+
+  function showMessage(message: string, path?: string) {
+    const p = document.createElement('p');
+    p.setAttribute('role', 'status');
+    p.textContent = message;
+    if (path) {
+      const a = document.createElement('a');
+      a.href = path;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.dataset.legalDirect = '';
+      a.textContent = 'Ábrelo en otra pestaña';
+      p.append(' ', a, '.');
+    }
+    text.replaceChildren(p);
+  }
+
+  async function open(path: string) {
+    current = path;
+    heading.textContent = titles[path];
+    if (!loaded.has(path)) showMessage('Cargando…');
+    if (!dlg.open) dlg.showModal();
+
+    try {
+      const html = await load(path);
+      if (current !== path) return; // mientras cargaba se pidió otro texto
+      text.innerHTML = html;
+    } catch (err) {
+      if (current !== path) return;
+      console.error('[LegalDialog] No se pudo cargar el texto:', err);
+      showMessage('No se ha podido cargar el texto.', path);
+    }
+    text.parentElement!.scrollTop = 0;
+    if (dlg.open) text.focus({ preventScroll: true });
+  }
+
+  document.addEventListener('click', (e) => {
+    // Ctrl/Cmd/Mayús + clic: el visitante ha elegido otra pestaña o ventana.
+    if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const link = (e.target as Element).closest<HTMLAnchorElement>('a[href]');
+    if (!link || 'legalDirect' in link.dataset || link.origin !== location.origin) return;
+    if (!(link.pathname in titles) || link.pathname === location.pathname) return;
+
+    e.preventDefault();
+    void open(link.pathname);
+  });
+</script>

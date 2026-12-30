@@ -1,5 +1,14 @@
 # Implementation Plans — Voramà Astro
 
+## Decisión del titular 2026-12-30: los textos legales se leen en una ventana
+
+El plan 011 sacó los textos legales a páginas propias y quitó la ventana que los mostraba. El titular quiere que **leerlos
+no saque al visitante de la página en la que está**. Conviven las dos cosas: las páginas siguen publicadas (buscadores,
+enlaces directos, sin JavaScript) y `LegalDialog` las muestra en una ventana al pulsar cualquier enlace a ellas. El texto se
+descarga al abrirla, así que no vuelve a repetirse en el HTML de toda la web, que era el problema del 011.
+
+---
+
 ## Limpieza 2026-12-29 (rama `mejora/limpieza-codigo`)
 
 Eliminado, porque ninguna página lo usaba: `HeroBanner`, `PriceCard`, `src/pages/_dev/` (Astro ignora las carpetas con
