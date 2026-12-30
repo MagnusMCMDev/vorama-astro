@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '~/config/site';
 import PageHeader from '~/components/sections/PageHeader.astro';
 import Section from '~/components/sections/Section.astro';
 import IconBox from '~/components/sections/IconBox.astro';
@@ -37,7 +38,7 @@ const jsonLd = {
   serviceType: 'Masaje Californiano a Cuatro Manos',
   name: 'Masaje a Cuatro Manos',
   provider: { '@type': 'LocalBusiness', name: 'Voramà Terapias' },
-  areaServed: 'Barcelona',
+  areaServed: SITE_CONFIG.address.locality,
   offers: [
     { '@type': 'Offer', name: '60 minutos', price: '100', priceCurrency: 'EUR' },
     { '@type': 'Offer', name: '90 minutos', price: '130', priceCurrency: 'EUR' },
@@ -46,8 +47,8 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title="Masaje a Cuatro Manos en Barcelona — Voramà Terapias"
-  description="Masaje californiano a cuatro manos en Barcelona. Dos terapeutas sincronizados para una experiencia inmersiva. Reserva online."
+  title={`Masaje a Cuatro Manos en ${SITE_CONFIG.address.locality} — Voramà`}
+  description={`Masaje californiano a cuatro manos en ${SITE_CONFIG.address.locality}. Dos terapeutas sincronizados para una experiencia inmersiva. Reserva online.`}
   jsonLd={jsonLd}
 >
   <PageHeader kicker="Servicio — Masaje Californiano" title="Masaje a Cuatro Manos" />

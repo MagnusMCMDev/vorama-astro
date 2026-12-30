@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '~/config/site';
 import PageHeader from '~/components/sections/PageHeader.astro';
 import Section from '~/components/sections/Section.astro';
 
@@ -16,7 +17,7 @@ const b = base.replace(/\/$/, '');
 
 <BaseLayout
   title="Servicios — Voramà Terapias"
-  description="Servicios de masaje californiano en Barcelona: individual, a cuatro manos, en pareja y para eventos. Reserva online."
+  description={`Servicios de masaje californiano en ${SITE_CONFIG.address.locality}: individual, a cuatro manos, en pareja y para eventos. Reserva online.`}
 >
   <PageHeader title="Servicios" />
 

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '~/config/site';
 import PageHeader from '~/components/sections/PageHeader.astro';
 import Section from '~/components/sections/Section.astro';
 import Reviews from '~/components/sections/Reviews.astro';
@@ -17,7 +18,7 @@ const b = base.replace(/\/$/, '');
 
 <BaseLayout
   title="Regala un Masaje — Voramà Terapias"
-  description="Regala bienestar con un vale de masaje californiano en Barcelona. Personalizable para cualquier ocasión especial. Solicítalo online."
+  description={`Regala bienestar con un vale de masaje californiano en ${SITE_CONFIG.address.locality}. Personalizable para cualquier ocasión especial. Solicítalo online.`}
 >
   <PageHeader title="Regala un Masaje" />
 

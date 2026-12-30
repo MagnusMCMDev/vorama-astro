@@ -5,7 +5,7 @@
 
 ## 1. Visión general
 
-Web estática de Voramà Terapias (masaje californiano, Barcelona). Objetivo: que una visita acabe en una
+Web estática de Voramà Terapias (masaje californiano, Llorenç del Penedès). Objetivo: que una visita acabe en una
 **solicitud de reserva o de contacto que llegue al email de Miguel**. Todo lo demás (SEO, velocidad,
 accesibilidad) está al servicio de eso.
 

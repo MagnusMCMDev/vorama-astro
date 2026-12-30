@@ -1,5 +1,13 @@
 # Implementation Plans — Voramà Astro
 
+## Decisión del titular 2026-12-30: único lugar, Llorenç del Penedès (provisional)
+
+Los masajes se ofrecen solo en Samata Yoga Studio (Carrer de Pompeu Fabra, 38, bajos, 43712 Llorenç del Penedès). Se
+retiraron las dos direcciones de Barcelona. La dirección vive en `src/config/site.ts` (`address`); un test falla si alguna
+página vuelve a anunciar Barcelona.
+
+---
+
 ## Decisión del titular 2026-12-30: los textos legales se leen en una ventana
 
 El plan 011 sacó los textos legales a páginas propias y quitó la ventana que los mostraba. El titular quiere que **leerlos

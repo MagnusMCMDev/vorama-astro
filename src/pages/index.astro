@@ -67,8 +67,8 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title="Voramà Terapias — Masaje Californiano en Barcelona"
-  description="Centro de masaje californiano en Barcelona. Sesiones individuales, en pareja, a cuatro manos y para eventos. Reserva online."
+  title={`Voramà Terapias — Masaje Californiano en ${SITE_CONFIG.address.locality}`}
+  description={`Masaje californiano en ${SITE_CONFIG.address.locality} (${SITE_CONFIG.address.province}). Sesiones individuales, en pareja, a cuatro manos y para eventos. Reserva online.`}
   jsonLd={jsonLd}
   lcpImage={homeHero}
   lcpWidths={[480, 768, 1024, 1400]}
@@ -96,7 +96,7 @@ const jsonLd = {
         />
       </figure>
       <p class="hero__lead">
-        Masaje californiano en Barcelona. Movimientos largos y envolventes para una relajación
+        Masaje californiano en {SITE_CONFIG.address.locality} ({SITE_CONFIG.address.province}). Movimientos largos y envolventes para una relajación
         profunda del cuerpo y la mente.
       </p>
     </div>
