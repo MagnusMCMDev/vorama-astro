@@ -220,7 +220,7 @@ De la ronda 2026-06 (siguen vigentes):
 
 - Extraer la validación del `ContactForm` a un módulo testeable (hoy es script inline en el `.astro`, sin
   cobertura): es el formulario con más lógica sin tests del repo.
-- Reajustar `widths`/`sizes` de `faqs.webp`, `playa-spa.webp` y `relajante-3.webp` (31-81 KB según Lighthouse).
+- Reajustar `widths`/`sizes` de `playa-spa.webp` y `relajante-3.webp` (31-81 KB según Lighthouse).
 - Un campo en `site.ts` para "reservas cerradas hasta …" que el widget muestre como aviso propio, si el titular
   quiere un mensaje distinto del genérico de "mes sin huecos" del 016.
 - `aggregateRating` incoherente: **ya no es residual**, lo resuelve el plan 014.
